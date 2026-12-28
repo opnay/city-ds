@@ -68,6 +68,10 @@
       "types": "./dist/components/calendar/index.d.ts",
       "import": "./dist/components/calendar/index.js"
     },
+    "./csp-provider": {
+      "types": "./dist/components/csp-provider/index.d.ts",
+      "import": "./dist/components/csp-provider/index.js"
+    },
     "./density-provider": {
       "types": "./dist/components/density-provider/index.d.ts",
       "import": "./dist/components/density-provider/index.js"

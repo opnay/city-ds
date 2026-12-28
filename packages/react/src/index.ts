@@ -10,6 +10,7 @@ export * from './components/calendar/index.js';
 export * from './components/checkbox/index.js';
 export * from './components/checkbox-group/index.js';
 export * from './components/combobox/index.js';
+export * from './components/csp-provider/index.js';
 export * from './components/data-table-region/index.js';
 export * from './components/date-picker/index.js';
 export * from './components/dialog/index.js';

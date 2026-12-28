@@ -34,7 +34,7 @@ jobs:
 
       - name: Select affected packages
         id: scope
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const packages = {
@@ -126,7 +126,7 @@ jobs:
         run: pnpm install --offline --frozen-lockfile
 
       - name: Restore and save Turbo cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-turbo-v1-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml') }}-${{ matrix.package }}-${{ github.sha }}-${{ github.job }}
@@ -173,7 +173,7 @@ jobs:
         run: pnpm install --offline --frozen-lockfile
 
       - name: Restore and save Turbo cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-turbo-v1-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml') }}-${{ matrix.package }}-${{ github.sha }}-${{ github.job }}
@@ -220,7 +220,7 @@ jobs:
         run: pnpm install --offline --frozen-lockfile
 
       - name: Restore and save Turbo cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .turbo/cache
           key: ${{ runner.os }}-${{ runner.arch }}-turbo-v1-${{ hashFiles('.nvmrc', 'pnpm-lock.yaml') }}-${{ matrix.package }}-${{ github.sha }}-${{ github.job }}

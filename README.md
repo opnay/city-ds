@@ -9,12 +9,12 @@ Base UI와 Tailwind CSS로 만드는 개인용 React 디자인 시스템입니�
 - Tailwind CSS 4
 - Public Docs와 Vitest jsdom·Chromium 테스트
 - Oxlint + Oxfmt
-- pnpm 11 + Turborepo
+- pnpm 12 + Turborepo
 
 ## 요구 사항
 
-- Node.js 24 이상
-- pnpm 11
+- Node.js 26.15.1 이상
+- pnpm 12.31.0
 
 ## 시작하기
 

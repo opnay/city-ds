@@ -1,5 +1,7 @@
 import statesSource from './examples/states.tsx?raw';
 import StatesExample from './examples/states';
+import submissionSource from './examples/submission.tsx?raw';
+import SubmissionExample from './examples/submission';
 import { FieldPreview } from '../../preview-playgrounds/forms';
 import { createPlaygroundSource } from '../../preview-playgrounds/source';
 import type { ComponentPageData } from '../../types';
@@ -12,6 +14,12 @@ export const pageData = {
       type: 'boolean',
       defaultValue: 'false',
       description: '연결된 Error와 control의 오류 상태를 표시합니다.',
+    },
+    {
+      name: 'validationMode',
+      type: "'onSubmit' | 'onBlur' | 'onChange'",
+      defaultValue: 'onSubmit',
+      description: 'Base UI가 필드를 검증하는 시점을 정합니다.',
     },
     {
       name: 'disabled',
@@ -52,6 +60,15 @@ export const pageData = {
       filename: 'states.tsx',
       source: statesSource,
       title: '폼 제어 문맥',
+    },
+    {
+      Component: SubmissionExample,
+      coverage: [{ axis: 'interaction', values: ['submit', 'recovery'] }],
+      description: '제출 검증과 모의 저장 오류를 표시하고 입력을 유지합니다.',
+      id: 'field-submission',
+      filename: 'submission.tsx',
+      source: submissionSource,
+      title: '제출과 오류 복구',
     },
   ],
   optionAxes: [

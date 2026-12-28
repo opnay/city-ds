@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { toast } from '@opnay/city-ds-react/toast';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import FieldSubmissionExample from './components/field/examples/submission';
 import FiltersExample from './components/filter-bar/examples/filters';
 import DialogControlledExample from './components/dialog/examples/controlled';
 import AlertDialogConfirmExample from './components/alert-dialog/examples/confirm';
@@ -74,6 +75,31 @@ describe('documented example behavior', () => {
     ).toBeVisible();
     expect(within(dialog).getByRole('button', { name: '취소' })).toBeVisible();
     expect(within(dialog).getByRole('button', { name: '프로젝트 삭제' })).toBeVisible();
+  });
+
+  it('retains draft input and recovers after a form validation or save error', async () => {
+    const user = userEvent.setup();
+    render(<FieldSubmissionExample />);
+    const input = screen.getByRole('textbox', { name: '작업 공간 이름' });
+    const submit = screen.getByRole('button', { name: '저장' });
+
+    await user.click(submit);
+    expect(input).toHaveValue('city-ds');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAccessibleDescription(/이미 사용 중인 이름이에요/);
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+    await user.clear(input);
+    await user.type(input, 'a');
+    await user.click(submit);
+    expect(input).toHaveValue('a');
+    expect(input).toHaveAccessibleDescription(/3자 이상의 이름을 입력해 주세요/);
+
+    await user.clear(input);
+    await user.type(input, 'city-app');
+    await user.click(submit);
+    expect(input).not.toHaveAttribute('aria-invalid');
+    expect(screen.getByRole('status')).toHaveTextContent('city-app 이름을 저장했어요.');
   });
 
   it('updates a controlled form example and exposes its local result', async () => {

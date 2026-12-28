@@ -15,9 +15,9 @@ import type {
   PopoverTriggerProps as BasePopoverTriggerProps,
   PopoverViewportProps as BasePopoverViewportProps,
 } from '@base-ui/react/popover';
-import { cn } from '../../lib/cn';
-import { floatingArrowClasses } from '../../lib/floating-arrow';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { floatingArrowClasses } from '../../lib/floating-arrow.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));

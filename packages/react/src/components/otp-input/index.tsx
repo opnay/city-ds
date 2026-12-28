@@ -3,15 +3,15 @@
 import * as React from 'react';
 import { OTPField as BaseOTPField } from '@base-ui/react/otp-field';
 
-import { atomicRectShapeClasses } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
+import { atomicRectShapeClasses } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
 import {
   outlineFrameHeightClasses,
   outlineFrameSegmentWidthClasses,
   outlineFrameTextClasses,
-} from '../../lib/outline-frame';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+} from '../../lib/outline-frame.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 const OtpInputSizeContext = React.createContext<ControlSize>('md');
 

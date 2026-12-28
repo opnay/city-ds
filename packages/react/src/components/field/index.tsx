@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { Field as BaseField } from '@base-ui/react/field';
 
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 export type FieldRootProps = Omit<BaseField.Root.Props, 'className'> & {
   className?: StateClassName<BaseField.Root.State>;

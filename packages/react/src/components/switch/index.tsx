@@ -3,10 +3,10 @@
 import * as React from 'react';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 
-import { atomicRoundShapeClass } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { atomicRoundShapeClass } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export interface SwitchProps extends Omit<BaseSwitch.Root.Props, 'className'> {
   className?: StateClassName<BaseSwitch.Root.State>;

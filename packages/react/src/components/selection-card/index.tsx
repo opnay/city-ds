@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { cn } from '../../lib/cn';
+import { cn } from '../../lib/cn.js';
 
 export interface SelectionCardProps extends Omit<useRender.ComponentProps<'label'>, 'className'> {
   className?: string;

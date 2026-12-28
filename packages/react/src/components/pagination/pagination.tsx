@@ -4,9 +4,9 @@ import * as React from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { useRender } from '@base-ui/react/use-render';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Ellipsis } from 'lucide-react';
-import { cn } from '../../lib/cn';
-import type { Density } from '../../types';
-import { useDensity } from '../density-provider';
+import { cn } from '../../lib/cn.js';
+import type { Density } from '../../types.js';
+import { useDensity } from '../density-provider/index.js';
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);

@@ -12,7 +12,7 @@ import {
   type ToastT as SonnerToastData,
   type ToasterProps as SonnerToasterProps,
 } from 'sonner';
-import { cn } from '../../lib/cn';
+import { cn } from '../../lib/cn.js';
 
 export type ToastAction = SonnerAction;
 export type ToastClassNames = SonnerToastClassNames;

@@ -6,7 +6,7 @@ export {
   ProgressRoot,
   ProgressTrack,
   ProgressValue,
-} from './progress';
+} from './progress.js';
 export type {
   ProgressCircularProps,
   ProgressIndicatorProps,
@@ -16,4 +16,4 @@ export type {
   ProgressStatus,
   ProgressTrackProps,
   ProgressValueProps,
-} from './progress';
+} from './progress.js';

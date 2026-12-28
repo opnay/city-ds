@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
-import { Checkbox } from '../checkbox';
-import { cn } from '../../lib/cn';
-import type { ControlSize } from '../../types';
+import { Checkbox } from '../checkbox/index.js';
+import { cn } from '../../lib/cn.js';
+import type { ControlSize } from '../../types.js';
 
 export const TABLE_VARIANTS = ['line', 'surface'] as const;
 

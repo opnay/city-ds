@@ -20,11 +20,11 @@ import {
   type ToggleGroupState as BaseToggleGroupState,
 } from '@base-ui/react/toggle-group';
 
-import { cn } from '../../lib/cn';
-import { atomicControlTextClasses } from '../../lib/atomic-typography';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize, SurfaceAppearance } from '../../types';
-import type { ButtonVariant } from '../button';
+import { cn } from '../../lib/cn.js';
+import { atomicControlTextClasses } from '../../lib/atomic-typography.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize, SurfaceAppearance } from '../../types.js';
+import type { ButtonVariant } from '../button/index.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));

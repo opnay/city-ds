@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { useRender } from '@base-ui/react/use-render';
-import { cn } from '../../lib/cn';
-import type { Density } from '../../types';
-import { useDensity } from '../density-provider';
+import { cn } from '../../lib/cn.js';
+import type { Density } from '../../types.js';
+import { useDensity } from '../density-provider/index.js';
 
 function filesMatch(first: File, second: File): boolean {
   return (

@@ -1,4 +1,4 @@
-import type { FeedbackTone } from '../types';
+import type { FeedbackTone } from '../types.js';
 
 interface FeedbackToneStyles {
   border: string;

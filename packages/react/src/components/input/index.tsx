@@ -9,8 +9,8 @@ import {
 } from '@base-ui/react/input';
 import { useRender } from '@base-ui/react/use-render';
 
-import { atomicRectShapeClasses } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
+import { atomicRectShapeClasses } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
 import {
   outlineFrameBaseClasses,
   outlineFrameHeightClasses,
@@ -19,9 +19,9 @@ import {
   outlineFrameTextareaMinHeightClasses,
   outlineFrameTrailingIconPaddingClasses,
   outlineFrameValuePaddingClasses,
-} from '../../lib/outline-frame';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+} from '../../lib/outline-frame.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 const InputGroupSizeContext = React.createContext<ControlSize | null>(null);
 

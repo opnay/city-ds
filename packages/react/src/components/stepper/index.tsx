@@ -4,8 +4,8 @@ import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 import { Button as BaseButton, type ButtonProps as BaseButtonProps } from '@base-ui/react/button';
 import { Check, X } from 'lucide-react';
-import { cn } from '../../lib/cn';
-import { resolveClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName } from '../../lib/resolve-class-name.js';
 
 export type StepperStatus = 'pending' | 'completed' | 'error';
 type Orientation = 'horizontal' | 'vertical';

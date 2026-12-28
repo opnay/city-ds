@@ -6,7 +6,7 @@ export {
   MeterTrack,
   MeterValue,
   MeterRangeLabel,
-} from './meter';
+} from './meter.js';
 export type {
   MeterIndicatorProps,
   MeterLabelProps,
@@ -15,4 +15,4 @@ export type {
   MeterValueProps,
   MeterRange,
   MeterRangeLabelProps,
-} from './meter';
+} from './meter.js';

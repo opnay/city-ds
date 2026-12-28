@@ -8,10 +8,10 @@ import {
   formatLocalDate,
   normalizeLocalDate,
   parseLocalDate,
-} from '../../lib/local-date';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+} from '../../lib/local-date.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export interface DatePickerControlProps {
   defaultValue?: Date | null | undefined;

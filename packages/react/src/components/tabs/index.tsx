@@ -9,10 +9,10 @@ import type {
   TabsRootProps as BaseTabsRootProps,
   TabsTabProps as BaseTabsTabProps,
 } from '@base-ui/react/tabs';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { Density } from '../../types';
-import { useDensity } from '../density-provider';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { Density } from '../../types.js';
+import { useDensity } from '../density-provider/index.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));

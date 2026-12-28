@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
 
-import { atomicRectShapeClasses } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { atomicRectShapeClasses } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 export const AVATAR_SIZES = ['sm', 'md', 'lg'] as const;
 export const AVATAR_SHAPES = ['circle', 'square'] as const;

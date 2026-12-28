@@ -3,11 +3,11 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { Density, SurfaceAppearance } from '../../types';
-import { useDensity } from '../density-provider';
-import { Divider } from '../divider';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { Density, SurfaceAppearance } from '../../types.js';
+import { useDensity } from '../density-provider/index.js';
+import { Divider } from '../divider/index.js';
 
 const ItemGroupContext = React.createContext(false);
 const ItemDensityContext = React.createContext<Density | null>(null);

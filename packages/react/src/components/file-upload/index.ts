@@ -6,7 +6,7 @@ export {
   FileUploadRemove,
   FileUploadRoot,
   FileUploadTrigger,
-} from './file-upload';
+} from './file-upload.js';
 export type {
   FileUploadLabels,
   FileUploadItemProps,
@@ -15,4 +15,4 @@ export type {
   FileUploadRootProps,
   FileUploadState,
   FileUploadTriggerProps,
-} from './file-upload';
+} from './file-upload.js';

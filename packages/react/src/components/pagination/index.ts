@@ -12,7 +12,7 @@ export {
   PaginationPrevious,
   PaginationPreviousGroup,
   PaginationRoot,
-} from './pagination';
+} from './pagination.js';
 export type {
   PaginationEllipsisProps,
   PaginationFirstProps,
@@ -27,4 +27,4 @@ export type {
   PaginationPreviousProps,
   PaginationRootProps,
   PaginationState,
-} from './pagination';
+} from './pagination.js';

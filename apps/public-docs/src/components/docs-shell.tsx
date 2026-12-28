@@ -777,7 +777,9 @@ export function DocsError({ error, reset }: ErrorComponentProps) {
     >
       <Alert.Root tone="destructive">
         <Alert.Title>불러오기 오류</Alert.Title>
-        <Alert.Description>{error.message}</Alert.Description>
+        <Alert.Description>
+          {error instanceof Error ? error.message : '문서를 불러오는 중 오류가 발생했습니다.'}
+        </Alert.Description>
         <Alert.Action>
           <Button onClick={reset} type="button" variant="outline">
             다시 시도

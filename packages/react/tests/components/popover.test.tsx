@@ -49,7 +49,7 @@ describe('Popover', () => {
     expect(trigger).toHaveFocus();
   });
 
-  it('closes a popover after outside interaction and supports controlled state details', async () => {
+  it('closes a popover when an outside interaction moves focus and reports the reason', async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();
 
@@ -82,7 +82,7 @@ describe('Popover', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(onOpenChange).toHaveBeenCalledWith(
       false,
-      expect.objectContaining({ reason: 'outside-press' }),
+      expect.objectContaining({ reason: 'focus-out' }),
     );
   });
 });

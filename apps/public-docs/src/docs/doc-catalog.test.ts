@@ -12,7 +12,14 @@ import {
   getComponentDoc,
 } from './doc-catalog';
 
-const NON_COMPONENT_EXPORTS = new Set(['.', './package.json', './styles.css', './theme.css']);
+// CSPProvider is an infrastructure utility documented in Getting Started, not a visual component.
+const NON_COMPONENT_EXPORTS = new Set([
+  '.',
+  './package.json',
+  './styles.css',
+  './theme.css',
+  './csp-provider',
+]);
 
 describe('component document catalog', () => {
   it('matches public component subpaths exactly', () => {

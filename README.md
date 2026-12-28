@@ -61,6 +61,21 @@ export function SaveButton() {
 스타일입니다. 애플리케이션 루트에서 한 번만 가져오십시오. 전역 리셋이나 컴포넌트 스타일
 없이 CSS 변수만 필요한 경우에는 `@opnay/city-ds-react/theme.css`를 가져올 수 있습니다.
 
+### Content Security Policy
+
+CSP를 적용하는 애플리케이션은 요청마다 생성한 nonce를 `CSPProvider`에 전달하십시오.
+
+```tsx
+import { CSPProvider } from '@opnay/city-ds-react/csp-provider';
+
+<CSPProvider nonce={nonce}>{children}</CSPProvider>;
+```
+
+Base UI가 생성하는 `<style>`·`<script>` 요소에 nonce를 연결합니다. React SSR에서 관리하는
+스타일 태그는 렌더러의 스타일 nonce 설정도 확인하십시오. `styles.css`는 Base UI가 생성하는
+스크롤바 숨김 규칙을 포함하므로 `CSPProvider disableStyleElements`로 해당 스타일 태그를
+생략할 수 있습니다. 앱 자체의 CSP, 외부 라이브러리와 인라인 스타일 속성은 별도로 검증하십시오.
+
 ### SearchInput 제출 마이그레이션
 
 `SearchInput.Root`는 기본 `div`이며 form을 만들지 않습니다. 기존 `onSubmit(value, event)`와 form 전용 props는 소비처의 `<form onSubmit={...}>`으로 옮기십시오. 입력의 `name`과 `FormData` 또는 제어 상태로 검색어를 읽습니다. Root ref도 기본 div를 가리킵니다.

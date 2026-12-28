@@ -96,6 +96,29 @@ Next.js App Router에서는 `app/layout.tsx`에 두어 모든 경로가 같은 �
 컴포넌트는 브라우저 상호작용을 위한 React UI입니다. 서버에서 데이터를 가져오거나 파일을
 업로드하는 정책은 앱에서 소유하고, 그 결과만 props와 로컬 상태로 컴포넌트에 전달하십시오.
 
+## Content Security Policy (CSP)
+
+Base UI 컴포넌트가 생성하는 인라인 `style`·`script` 태그가 엄격한 CSP에 의해 차단되면
+서버가 발급한 요청별 nonce를 `CSPProvider`에 전달하십시오.
+
+```tsx
+import { CSPProvider } from '@opnay/city-ds-react/csp-provider';
+
+<CSPProvider nonce={nonce}>
+  <App />
+</CSPProvider>;
+```
+
+`nonce`는 응답의 CSP 헤더에서 허용한 값과 일치해야 합니다. SSR의 style 태그에 nonce가
+적용되도록 서버 렌더러도 별도로 설정하고, 생성된 HTML을 확인하십시오.
+
+Base UI 1.6의 인라인 style 태그에 필요한 스크롤바 규칙은 city-ds의 `styles.css`에 포함되어
+있습니다. 이 스타일을 불러온 앱은 `<CSPProvider disableStyleElements>`도 사용할 수 있습니다.
+`theme.css`만 사용하는 앱은 필요한 스타일을 별도로 제공하십시오.
+
+Provider는 Base UI의 생성 태그만 제어합니다. 일반 style 속성, 소비 애플리케이션 또는 Sonner 등
+다른 라이브러리의 CSP 호환성을 보장하지 않습니다.
+
 ## 프로젝트 패턴을 구축하십시오
 
 city-ds 컴포넌트를 페이지에서 바로 조립하는 방식에 머물지 마십시오. 반복되는 업무 흐름은

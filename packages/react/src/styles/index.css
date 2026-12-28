@@ -20,6 +20,15 @@
 }
 
 @layer components {
+  /* Base UI's scrollbar styles, also available when CSPProvider disables style elements. */
+  .base-ui-disable-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .base-ui-disable-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   :where(
     .city-text-display,
     .city-text-page-title,

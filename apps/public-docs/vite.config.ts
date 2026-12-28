@@ -38,12 +38,12 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'chromium',
+          fileParallelism: false,
           include: ['tests/browser/**/*.test.{ts,tsx}'],
           setupFiles: ['./tests/browser/setup.ts'],
           browser: {
             enabled: true,
             headless: true,
-            fileParallelism: false,
             provider: playwright(),
             instances: [{ browser: 'chromium' }],
           },

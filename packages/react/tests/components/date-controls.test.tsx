@@ -258,6 +258,7 @@ describe('Calendar', () => {
     const unavailableDay = screen.getByRole('button', { name: /Monday, July 20th, 2026/ });
 
     expect(calendar).toHaveClass('text-city-foreground');
+    expect(availableDay).toHaveAccessibleName(/^15, Wednesday, July 15th, 2026/);
     expect(unavailableDay).toBeDisabled();
 
     await user.click(availableDay);

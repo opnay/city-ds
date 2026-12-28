@@ -21,11 +21,11 @@ export default function TooltipControlledExample() {
     <Tooltip.Provider delay={0}>
       <div className="city-docs-example-row">
         <Tooltip.Root>
-          <Tooltip.Trigger aria-label="비제어 배포 정보">uncontrolled</Tooltip.Trigger>
+          <Tooltip.Trigger>비제어 배포 정보</Tooltip.Trigger>
           <Contents />
         </Tooltip.Root>
         <Tooltip.Root onOpenChange={setOpen} open={open}>
-          <Tooltip.Trigger aria-label="제어된 배포 정보">controlled</Tooltip.Trigger>
+          <Tooltip.Trigger>제어된 배포 정보</Tooltip.Trigger>
           <Contents />
         </Tooltip.Root>
       </div>

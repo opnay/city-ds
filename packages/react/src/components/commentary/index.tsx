@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
-import { cn } from '../../lib/cn';
-import type { Density } from '../../types';
-import { useDensity } from '../density-provider';
+import { cn } from '../../lib/cn.js';
+import type { Density } from '../../types.js';
+import { useDensity } from '../density-provider/index.js';
 
 export type CommentaryAppearance = 'plain' | 'bubble';
 export type CommentaryAlign = 'start' | 'end';

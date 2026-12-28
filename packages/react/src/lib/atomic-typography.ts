@@ -1,4 +1,4 @@
-import type { ControlSize } from '../types';
+import type { ControlSize } from '../types.js';
 
 export const atomicControlTextClasses: Record<ControlSize, string> = {
   xsm: 'text-xs',

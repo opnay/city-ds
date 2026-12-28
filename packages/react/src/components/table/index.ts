@@ -13,7 +13,7 @@ export {
   TableSortButton,
   TableStateRow,
   TableRow,
-} from './table';
+} from './table.js';
 export type {
   TableBodyProps,
   TableCaptionProps,
@@ -29,4 +29,4 @@ export type {
   TableStateRowProps,
   TableRowProps,
   TableVariant,
-} from './table';
+} from './table.js';

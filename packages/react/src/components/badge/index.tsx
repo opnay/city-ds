@@ -3,12 +3,12 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { atomicRectShapeClasses, atomicRoundShapeClass } from '../../lib/atomic-shape';
-import { compactStatusTextClasses } from '../../lib/atomic-typography';
-import { cn } from '../../lib/cn';
-import { feedbackToneStyles } from '../../lib/feedback-tone-styles';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { FeedbackTone } from '../../types';
+import { atomicRectShapeClasses, atomicRoundShapeClass } from '../../lib/atomic-shape.js';
+import { compactStatusTextClasses } from '../../lib/atomic-typography.js';
+import { cn } from '../../lib/cn.js';
+import { feedbackToneStyles } from '../../lib/feedback-tone-styles.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { FeedbackTone } from '../../types.js';
 
 export const BADGE_VARIANTS = ['solid', 'subtle', 'outline', 'destructive'] as const;
 export const BADGE_SIZES = ['sm', 'md', 'lg'] as const;

@@ -4,15 +4,15 @@ import * as React from 'react';
 import { NumberField as BaseNumberInput } from '@base-ui/react/number-field';
 import { Minus, Plus } from 'lucide-react';
 
-import { cn } from '../../lib/cn';
+import { cn } from '../../lib/cn.js';
 import {
   outlineFrameBaseClasses,
   outlineFrameHeightClasses,
   outlineFrameSegmentWidthClasses,
   outlineFrameTextClasses,
-} from '../../lib/outline-frame';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+} from '../../lib/outline-frame.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export type NumberInputRootProps = Omit<BaseNumberInput.Root.Props, 'className'> & {
   className?: StateClassName<BaseNumberInput.Root.State>;

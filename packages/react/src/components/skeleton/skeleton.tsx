@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 export const SKELETON_VARIANTS = ['text', 'circular', 'rectangular'] as const;
 export const SKELETON_SIZES = ['sm', 'md', 'lg'] as const;

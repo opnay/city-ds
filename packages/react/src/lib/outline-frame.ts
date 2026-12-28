@@ -1,7 +1,7 @@
-import type { ControlSize } from '../types';
-import { atomicRectShapeClasses } from './atomic-shape';
-import { atomicControlTextClasses } from './atomic-typography';
-import { cn } from './cn';
+import type { ControlSize } from '../types.js';
+import { atomicRectShapeClasses } from './atomic-shape.js';
+import { atomicControlTextClasses } from './atomic-typography.js';
+import { cn } from './cn.js';
 
 export const outlineFrameBaseClasses = cn(
   atomicRectShapeClasses.control,

@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 export const EMPTY_STATE_DENSITIES = ['default', 'compact'] as const;
 export type EmptyStateDensity = (typeof EMPTY_STATE_DENSITIES)[number];

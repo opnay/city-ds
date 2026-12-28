@@ -4,15 +4,15 @@ import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 import { CalendarDays } from 'lucide-react';
 
-import { Calendar, type CalendarProps } from '../calendar';
-import { Input, type InputProps } from '../input';
+import { Calendar, type CalendarProps } from '../calendar/index.js';
+import { Input, type InputProps } from '../input/index.js';
 import {
   DatePickerControlProvider,
   DatePickerControlRoot,
   type DatePickerControlProps,
   type DatePickerControlRootProps,
   useDatePickerControl,
-} from './date-picker-control';
+} from './date-picker-control.js';
 import {
   Popover,
   type PopoverPopupProps,
@@ -20,16 +20,16 @@ import {
   type PopoverPositionerProps,
   type PopoverRootProps,
   type PopoverTriggerProps,
-} from '../popover';
-import { cn } from '../../lib/cn';
+} from '../popover/index.js';
+import { cn } from '../../lib/cn.js';
 import {
   outlineFrameBaseClasses,
   outlineFrameHeightClasses,
   outlineFrameSegmentWidthClasses,
   outlineFrameTextClasses,
-} from '../../lib/outline-frame';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+} from '../../lib/outline-frame.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 type PopoverActions = {
   close: () => void;

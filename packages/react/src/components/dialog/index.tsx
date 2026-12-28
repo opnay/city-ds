@@ -14,8 +14,8 @@ import type {
   DialogViewportProps as BaseDialogViewportProps,
 } from '@base-ui/react/dialog';
 import { useRender } from '@base-ui/react/use-render';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));

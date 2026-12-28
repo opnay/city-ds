@@ -8,10 +8,10 @@ import {
   type RadioGroupState,
 } from '@base-ui/react/radio-group';
 
-import { atomicRoundShapeClass } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { atomicRoundShapeClass } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export interface RadioGroupProps<Value = unknown> extends Omit<
   BaseRadioGroupProps<Value>,

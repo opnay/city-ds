@@ -24,11 +24,11 @@ import type {
   MenuViewportProps as BaseMenuViewportProps,
 } from '@base-ui/react/menu';
 import { Check, ChevronRight, ChevronUp, Circle } from 'lucide-react';
-import { cn } from '../../lib/cn';
-import { floatingArrowClasses } from '../../lib/floating-arrow';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { Density } from '../../types';
-import { useDensity } from '../density-provider';
+import { cn } from '../../lib/cn.js';
+import { floatingArrowClasses } from '../../lib/floating-arrow.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { Density } from '../../types.js';
+import { useDensity } from '../density-provider/index.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));

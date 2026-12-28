@@ -67,7 +67,7 @@ export const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
       ref={ref}
       className={classes(
         className,
-        'rounded-city-md border-city-border bg-city-surface-raised text-city-foreground shadow-city-popup w-80 max-w-[calc(100vw-2rem)] border p-4 outline-none',
+        'rounded-city-md border-city-border bg-city-surface-raised text-city-foreground shadow-city-popup w-80 min-w-0 max-w-[min(calc(100vw-2rem),var(--available-width,100vw))] border p-4 outline-none [overflow-wrap:anywhere]',
       )}
     />
   ),

@@ -156,7 +156,7 @@ export const SelectIcon = React.forwardRef<HTMLSpanElement, SelectIconProps>(
         className={classes(
           className,
           cn(
-            'border-city-border text-city-muted-foreground group-hover:bg-city-accent group-hover:text-city-accent-foreground group-active:bg-city-accent-active flex h-full shrink-0 items-center justify-center self-stretch border-l transition-colors [&>svg]:transition-transform data-[popup-open]:[&>svg]:rotate-180',
+            'border-city-border text-city-muted-foreground group-hover:bg-city-accent group-hover:text-city-accent-foreground group-active:bg-city-accent-active flex h-full shrink-0 items-center justify-center self-stretch border-l transition-colors [&>svg]:transition-transform motion-reduce:transition-none motion-reduce:[&>svg]:transition-none data-[popup-open]:[&>svg]:rotate-180',
             outlineFrameSegmentWidthClasses[size],
           ),
         )}

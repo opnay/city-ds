@@ -30,7 +30,7 @@ const defaultIcons = {
   close: <X aria-hidden className="size-4" />,
   error: <CircleAlert {...iconProps} />,
   info: <Info {...iconProps} />,
-  loading: <LoaderCircle {...iconProps} className="size-5 animate-spin" />,
+  loading: <LoaderCircle {...iconProps} className="size-5 motion-safe:animate-spin" />,
   success: <CircleCheck {...iconProps} />,
   warning: <TriangleAlert {...iconProps} />,
 };

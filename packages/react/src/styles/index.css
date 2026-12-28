@@ -374,6 +374,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-sonner-toaster].city-toast-viewport {
+    transition: none;
+  }
+
   .city-skeleton::after {
     animation: none;
     content: none;
@@ -381,6 +385,22 @@
 }
 
 @media (pointer: coarse) {
+  [data-sonner-toast].city-toast-root {
+    flex-wrap: wrap;
+  }
+
+  [data-sonner-toast].city-toast-root > [data-content] {
+    flex-basis: min(8rem, 100%);
+  }
+
+  [data-sonner-toast].city-toast-root > :is([data-action], [data-cancel], [data-close-button]) {
+    min-inline-size: var(--city-hit-target-min);
+    min-block-size: var(--city-hit-target-min);
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   [data-city-agent-activity-trigger] {
     min-height: var(--city-hit-target-min);
   }

@@ -7,8 +7,8 @@ import {
   type SeparatorState as BaseSeparatorState,
 } from '@base-ui/react/separator';
 
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 interface DividerBaseProps extends Omit<
   BaseSeparatorProps,

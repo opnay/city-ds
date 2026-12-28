@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
-import { cn } from '../../lib/cn';
-import type { SurfaceAppearance } from '../../types';
+import { cn } from '../../lib/cn.js';
+import type { SurfaceAppearance } from '../../types.js';
 
 const scrollAppearanceClasses: Record<SurfaceAppearance, string> = {
   plain: '',

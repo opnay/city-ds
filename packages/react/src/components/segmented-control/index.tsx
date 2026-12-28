@@ -8,11 +8,11 @@ import {
   type RadioGroupState,
 } from '@base-ui/react/radio-group';
 
-import { atomicRectShapeClasses } from '../../lib/atomic-shape';
-import { atomicControlTextClasses } from '../../lib/atomic-typography';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { atomicRectShapeClasses } from '../../lib/atomic-shape.js';
+import { atomicControlTextClasses } from '../../lib/atomic-typography.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 type SegmentedControlValueProps<Value extends string> =
   | {

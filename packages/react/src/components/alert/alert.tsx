@@ -4,10 +4,10 @@ import * as React from 'react';
 import { CircleAlert, CircleCheck, Info, TriangleAlert } from 'lucide-react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { cn } from '../../lib/cn';
-import { feedbackToneStyles } from '../../lib/feedback-tone-styles';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { FeedbackTone } from '../../types';
+import { cn } from '../../lib/cn.js';
+import { feedbackToneStyles } from '../../lib/feedback-tone-styles.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { FeedbackTone } from '../../types.js';
 
 export const ALERT_VARIANTS = ['info', 'success', 'warning', 'error'] as const;
 export type AlertVariant = (typeof ALERT_VARIANTS)[number];

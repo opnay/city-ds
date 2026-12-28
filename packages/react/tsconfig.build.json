@@ -5,6 +5,8 @@
     "declarationMap": true,
     "emitDeclarationOnly": false,
     "noEmit": false,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "outDir": "dist",
     "rootDir": "src",
     "sourceMap": true,

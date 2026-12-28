@@ -16,9 +16,9 @@ import {
 } from '@daypicker/react';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 
-import { cn } from '../../lib/cn';
-import { createLocalDate, normalizeLocalDate } from '../../lib/local-date';
-import type { ControlSize } from '../../types';
+import { cn } from '../../lib/cn.js';
+import { createLocalDate, normalizeLocalDate } from '../../lib/local-date.js';
+import type { ControlSize } from '../../types.js';
 
 export interface CalendarProps {
   'aria-label'?: string;

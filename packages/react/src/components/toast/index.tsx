@@ -12,7 +12,7 @@ import {
   type ToastT as SonnerToastData,
   type ToasterProps as SonnerToasterProps,
 } from 'sonner';
-import { cn } from '../../lib/cn';
+import { cn } from '../../lib/cn.js';
 
 export type ToastAction = SonnerAction;
 export type ToastClassNames = SonnerToastClassNames;
@@ -30,7 +30,7 @@ const defaultIcons = {
   close: <X aria-hidden className="size-4" />,
   error: <CircleAlert {...iconProps} />,
   info: <Info {...iconProps} />,
-  loading: <LoaderCircle {...iconProps} className="size-5 animate-spin" />,
+  loading: <LoaderCircle {...iconProps} className="size-5 motion-safe:animate-spin" />,
   success: <CircleCheck {...iconProps} />,
   warning: <TriangleAlert {...iconProps} />,
 };

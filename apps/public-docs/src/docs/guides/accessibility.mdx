@@ -13,10 +13,12 @@
 
 ## 레이블, 설명, 오류
 
-입력에는 보이는 Label을 우선 사용하십시오. Input, NumberInput, SearchInput, DatePicker,
-Select와 입력형 Combobox는 외부 `Field.Label`을 사용합니다. 레이블을 보일 수
-없는 경우에만 `aria-label` 또는 `aria-labelledby`를 제공하십시오. 도움말과 오류도 같은
-Field 문맥의 Description과 Error에 두어 control과 연결하십시오.
+입력에는 보이는 Label을 우선 사용하십시오. Input, Textarea, NumberInput, SearchInput,
+DatePicker, Field로 감싼 Select와 입력형 Combobox는 외부 `Field.Label`을 사용합니다. 단독 Select는
+`Select.Label`, Trigger형 Combobox는 `Combobox.Label`을 사용하십시오. 같은 제어에
+내부와 외부 Label을 중복하지 마십시오. 레이블을 보일 수 없는 경우에만 `aria-label` 또는
+`aria-labelledby`를 제공하십시오. 도움말과 오류도 같은 Field 문맥의 Description과 Error에 두어
+control과 연결하십시오.
 
 ```tsx
 import { Field } from '@opnay/city-ds-react/field';
@@ -61,7 +63,8 @@ Dialog, AlertDialog, Drawer, Popover, Tooltip은 화면 밖의 정보를 가릴 
 
 텍스트와 경계는 테마별로 충분한 대비를 유지하고, focus ring을 제거하거나 배경과 같은
 색으로 덮지 마십시오. 확대, 긴 한글 문구, 320px 수준의 좁은 화면에서 overflow를
-확인하십시오. Table은 `DataTableRegion`의 스크롤 힌트와 레이블을 사용하십시오.
+확인하십시오. Table을 `DataTableRegion`으로 감싸고 고유한 `label`을 지정하십시오.
+스크롤 안내 문구는 소비 프로젝트에서 필요에 따라 구성하십시오.
 
 ## 소비자 검증 체크리스트
 

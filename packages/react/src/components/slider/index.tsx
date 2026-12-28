@@ -5,11 +5,11 @@ import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { Button as BaseButton } from '@base-ui/react/button';
 import { useRender } from '@base-ui/react/use-render';
 
-import { atomicRoundShapeClass } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
-import { Tooltip } from '../tooltip';
+import { atomicRoundShapeClass } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
+import { Tooltip } from '../tooltip/index.js';
 
 export type SliderRootProps<Value extends number | readonly number[] = number> = Omit<
   BaseSlider.Root.Props<Value>,

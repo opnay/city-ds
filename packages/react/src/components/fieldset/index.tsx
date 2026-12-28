@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { Fieldset as BaseFieldset } from '@base-ui/react/fieldset';
 
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { SurfaceAppearance } from '../../types';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { SurfaceAppearance } from '../../types.js';
 
 export type FieldsetRootProps = Omit<BaseFieldset.Root.Props, 'className'> & {
   appearance?: SurfaceAppearance;

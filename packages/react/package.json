@@ -11,6 +11,8 @@
   "files": [
     "DESIGN.md",
     "dist",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     "src/styles/theme.css"
   ],
   "type": "module",
@@ -65,6 +67,10 @@
     "./calendar": {
       "types": "./dist/components/calendar/index.d.ts",
       "import": "./dist/components/calendar/index.js"
+    },
+    "./csp-provider": {
+      "types": "./dist/components/csp-provider/index.d.ts",
+      "import": "./dist/components/csp-provider/index.js"
     },
     "./density-provider": {
       "types": "./dist/components/density-provider/index.d.ts",
@@ -252,8 +258,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --minify",
     "dev": "tailwindcss -i ./src/styles/index.css -o ./dist/styles.css --watch",
-    "lint": "oxlint src tests vitest.config.ts",
-    "pack:check": "publint",
+    "lint": "oxlint src tests scripts vitest.config.ts",
+    "pack:check": "publint && node scripts/check-package.mjs",
     "prepublishOnly": "pnpm run build && pnpm run pack:check",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"

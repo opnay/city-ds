@@ -4,12 +4,12 @@ import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 import { Search, X } from 'lucide-react';
 
-import { Button, type ButtonProps } from '../button';
-import { Input, InputGroup, type InputGroupProps, type InputProps } from '../input';
-import { cn } from '../../lib/cn';
-import { outlineFrameSegmentWidthClasses } from '../../lib/outline-frame';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { Button, type ButtonProps } from '../button/index.js';
+import { Input, InputGroup, type InputGroupProps, type InputProps } from '../input/index.js';
+import { cn } from '../../lib/cn.js';
+import { outlineFrameSegmentWidthClasses } from '../../lib/outline-frame.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 type SearchInputState = {
   disabled: boolean;

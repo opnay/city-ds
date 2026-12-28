@@ -15,9 +15,9 @@ import type {
   PopoverTriggerProps as BasePopoverTriggerProps,
   PopoverViewportProps as BasePopoverViewportProps,
 } from '@base-ui/react/popover';
-import { cn } from '../../lib/cn';
-import { floatingArrowClasses } from '../../lib/floating-arrow';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { floatingArrowClasses } from '../../lib/floating-arrow.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));
@@ -67,7 +67,7 @@ export const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
       ref={ref}
       className={classes(
         className,
-        'rounded-city-md border-city-border bg-city-surface-raised text-city-foreground shadow-city-popup w-80 max-w-[calc(100vw-2rem)] border p-4 outline-none',
+        'rounded-city-md border-city-border bg-city-surface-raised text-city-foreground shadow-city-popup w-80 min-w-0 max-w-[min(calc(100vw-2rem),var(--available-width,100vw))] border p-4 outline-none [overflow-wrap:anywhere]',
       )}
     />
   ),

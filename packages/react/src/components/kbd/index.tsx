@@ -3,10 +3,10 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { atomicRectShapeClasses } from '../../lib/atomic-shape';
-import { compactStatusTextClasses } from '../../lib/atomic-typography';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { atomicRectShapeClasses } from '../../lib/atomic-shape.js';
+import { compactStatusTextClasses } from '../../lib/atomic-typography.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 
 export const KBD_SIZES = ['sm', 'md', 'lg'] as const;
 

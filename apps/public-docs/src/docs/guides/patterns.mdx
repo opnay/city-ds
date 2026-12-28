@@ -92,12 +92,13 @@ Container와 영역 배치에는 8·12·16·24px 단계를 우선하십시오.
 | 제어                                                  | 폼 문맥과 Label                   |
 | ----------------------------------------------------- | --------------------------------- |
 | Input, Textarea, NumberInput, SearchInput, DatePicker | 외부 `Field.Root`와 `Field.Label` |
-| 입력형 Combobox                                       | 외부 `Field.Root`와 `Field.Label` |
+| Field로 감싼 Select, 입력형 Combobox                  | 외부 `Field.Root`와 `Field.Label` |
 | 단독 Select                                           | `Select.Label`                    |
 | Trigger형 Combobox                                    | `Combobox.Label`                  |
 
 입력 컴포넌트와 DatePicker는 값을 입력하거나 선택하는 제어만 소유합니다.
 레이블, 설명, 오류, 폼 상태는 외부 `Field`에서 일관되게 구성하십시오.
+같은 제어에 내부와 외부 Label을 중복하지 마십시오.
 합성 입력의 `disabled`와 `invalid` 상태는 `Field.Root`와 입력 Root에 동일하게 전달하십시오.
 
 ```tsx
@@ -111,6 +112,8 @@ import { Input } from '@opnay/city-ds-react/input';
   <Field.Error match>작업 공간 이름은 3자 이상이어야 합니다.</Field.Error>
 </Field.Root>;
 ```
+
+일반 HTML form에서 직접 검증과 제출 차단을 구성하는 방법은 [Field](/components/field)의 제출 예제를 참고하십시오.
 
 고정된 짧은 단일 선택은 `Select`, 비교가 중요한 적은 선택지는 `RadioGroup`, 검색·긴
 목록·다중 선택은 `Combobox`를 사용하십시오. 검색을 제출하거나 지우는 흐름은
@@ -128,6 +131,11 @@ import { Input } from '@opnay/city-ds-react/input';
 
 `Alert`의 오류는 색상만으로 전달하지 말고 제목, 설명, 아이콘 또는 상태 텍스트도 함께
 제공하십시오.
+
+초기 조회와 후속 갱신을 구분하십시오. 접근 권한이 유지된 상태에서 갱신에 실패하면 마지막으로
+확인한 데이터와 저장하지 않은 입력을 유지하고, 표시한 데이터가 이전 조회 결과임을 알리십시오.
+저장 자체에 실패하면 입력을 유지하고 다시 시도하게 하십시오. 저장에 성공하고 재조회만 실패했다면 저장 완료와 갱신 실패를 구분하고
+조회만 다시 시도하게 하십시오.
 
 ## 오버레이는 작업의 범위로 고르십시오
 

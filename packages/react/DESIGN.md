@@ -151,7 +151,7 @@ import { Article } from '@opnay/city-ds-react/article';
 | `ghost`          | 툴바, 행, 좁은 영역의 낮은 우선순위 액션                 |
 | `destructive`    | 삭제, 철회처럼 손실이나 중대한 영향을 일으키는 실행 액션 |
 
-버튼 크기로 우선순위를 표현하지 마십시오. 같은 액션 그룹에서는 같은 크기를 쓰고 variant, 배치, 레이블로 위계를 표현하십시오. 아이콘만 있는 버튼에는 `iconOnly`와 `aria-label` 또는 `aria-labelledby`를 제공하십시오. 링크로 이동하는 액션은 `render`로 실제 링크 요소를 사용하고 `asChild` 패턴을 추가하지 마십시오.
+버튼 크기로 우선순위를 표현하지 마십시오. 같은 액션 그룹에서는 같은 크기를 쓰고 variant, 배치, 레이블로 위계를 표현하십시오. 아이콘만 있는 버튼에는 `iconOnly`와 `aria-label` 또는 `aria-labelledby`를 제공하십시오. 링크로 이동하는 Button은 `render`로 실제 링크 요소를 사용하고 `nativeButton={false}`, `role="link"`를 지정하십시오. `asChild` 패턴을 추가하지 마십시오.
 
 CTA는 `변경 사항 저장`, `멤버 삭제`처럼 행동과 결과를 드러내십시오. 주변 맥락으로 대상이 분명한 경우 `복구 코드` 카드의 `재발급`처럼 줄일 수 있습니다.
 
@@ -258,7 +258,9 @@ UI의 동작·상태·탐색·빈 상태 아이콘은 `lucide-react`를 사용�
 | 저장 버튼 없이 즉시 적용되는 이진 설정   | `Switch`                    | 폼 제출 시 확정되는 선택은 `Checkbox`를 사용하십시오.                      |
 | 파일 선택과 선택 목록 제거               | `FileUpload`                | 네트워크 업로드, 재시도, 서버 진행률은 소비자 코드에서 처리하십시오.       |
 
-`Input`, `NumberInput`, `SearchInput`과 `DatePicker`는 입력·선택 제어만 소유합니다. 레이블, 설명, 오류가 필요한 경우 외부 `Field.Root` 안에서 `Field.Label`, 제어, `Field.Description`, `Field.Error`를 조합하십시오. 합성 입력의 `disabled`와 `invalid` 상태는 `Field.Root`와 입력 Root에 동일하게 전달하십시오.
+`Input`, `NumberInput`, `SearchInput`과 `DatePicker`는 입력·선택 제어만 소유합니다. 레이블, 설명, 오류가 필요한 경우 외부 `Field.Root` 안에서 `Field.Label`, 제어, `Field.Description`, `Field.Error`를 조합하십시오. 합성 입력의 `disabled`와 `invalid` 상태는 `Field.Root`와 입력 Root에 동일하게 전달하십시오. 단독 Select는 `Select.Label`, Trigger형 Combobox는 `Combobox.Label`을 사용하십시오. Field로 감싼 Select와 입력형 Combobox는 외부 `Field.Label`을 사용하고 내부 Label을 중복하지 마십시오.
+
+`Field.Error`는 검증 결과를 표시합니다. 일반 HTML form은 소비자가 필요한 실제 검증과 제출 차단을 구성하고, 즉시 검증이 필요하면 `Field.Root`의 `validationMode`를 선택하십시오. 기본 `onSubmit`은 Base UI Form의 제출 검증에 의존합니다. 직접 제어하는 오류는 `invalid`와 조건부 `Field.Error match`로 표시하십시오.
 
 `OtpInput.Root`는 고정 길이 인증 코드 입력을 소유합니다. 기본값은 6자리 숫자이며 값은 앞자리 0을 보존하는 문자열로 관리하십시오. 슬롯·키보드·붙여넣기·폼 연결은 Base UI OTPField에 맡기고 이름·설명·오류는 외부 `Field`로 구성하십시오. 코드 입력 완료는 인증 성공이 아닙니다. 검증·재전송·만료·시도 제한은 소비 프로젝트에서 처리하십시오.
 
@@ -311,7 +313,9 @@ Drawer의 스크롤 본문은 `Drawer.Content`를 사용하십시오. 동일한 
 
 톤은 `neutral | info | success | warning | destructive` 의미를 일관되게 유지하십시오. 색상만으로 상태를 전달하지 말고 아이콘, 제목, 설명, 위치를 함께 사용하십시오. `warning`은 주의 후 진행할 수 있는 상태, `destructive`는 실패나 손실 위험에 사용하십시오.
 
-클릭이나 입력에는 즉시 반응하고, 지연 작업에는 진행 중인 이유를 보여주십시오. 완료, 실패, 취소, 부분 성공을 구분하고 각각 다음 행동을 제공하십시오. Toast가 사라져도 중요한 오류와 복구 경로는 관련 영역에 남아야 합니다.
+클릭이나 입력에는 즉시 반응하고, 지연 작업에는 진행 중인 이유를 보여주십시오. 완료, 실패, 취소, 부분 성공을 구분하고 각각 다음 행동을 제공하십시오. Toast가 사라져도 중요한 오류와 복구 경로는 관련 영역에 남아야 합니다. 앱의 `Toaster`는 한 번만 배치하고 콘텐츠를 배치하는 grid·flex 영역의 바깥에 두십시오.
+
+접근 권한이 유지된 상태에서 조회에 실패하면 마지막으로 확인한 데이터와 편집 중인 입력을 유지하고 재조회 방법을 제공하십시오. 변경 요청의 실패와 성공 후 목록 갱신 실패는 구분하십시오. 저장이 확인된 변경을 실패로 안내하거나 자동으로 되돌리지 마십시오.
 
 ### 데이터와 레이아웃
 
@@ -326,6 +330,8 @@ Drawer의 스크롤 본문은 `Drawer.Content`를 사용하십시오. 동일한 
 | Table·목록 결과 바로 위의 필터 제어·액션    | `FilterBar`       | 표면·바깥 padding 없이 필터와 결과의 관계를 보이게 하고 좁은 화면에서는 흐름 순서로 재배치하십시오. |
 | 독립 조회 영역의 필터 제어·액션             | `FilterPanel`     | 기본 band surface와 density별 padding을 사용하고 필요에 따라 appearance를 고르십시오.               |
 | 문맥·액션 Header와 Body를 연결하는 컨테이너 | `Panel`           | 구조만 공유하고 배경, padding, border와 overflow는 소비자가 정하십시오.                             |
+
+`Panel.Header`에는 제목과 설명을 children으로 전달하고 Header 액션은 `actions` prop으로 분리하십시오.
 
 비교가 핵심이면 필요한 열을 한눈에 볼 수 있는 밀도를 유지하십시오. 모바일에서 표를 무조건 카드 목록으로 바꾸지 말고 비교 가치, 열 우선순위, 가로 스크롤 중 적합한 방식을 선택하십시오. 로딩 중 기존 데이터를 모두 지워 문맥을 잃게 하지 말고 갱신 상태를 구분하십시오.
 
@@ -391,6 +397,7 @@ Drawer의 스크롤 본문은 `Drawer.Content`를 사용하십시오. 동일한 
 - 오버레이와 팝업이 viewport 밖으로 나가지 않게 하고 긴 본문은 적절한 내부 영역에서 스크롤하십시오.
 - hover 없이도 모든 행동을 발견하고 실행할 수 있게 하십시오.
 - 로딩, 오류, 선택, 포커스, disabled 상태는 라이트·다크 테마와 키보드에서 확인하십시오.
+- 프로젝트의 CSS는 대상 영역에 한정하십시오. 요소 전체를 선택하는 reset으로 컴포넌트가 소유한 목록 마커, 간격, 포커스 스타일을 덮어쓰지 마십시오.
 
 ## 접근성과 상태 점검
 

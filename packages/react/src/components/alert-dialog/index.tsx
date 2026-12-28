@@ -13,8 +13,8 @@ import type {
   AlertDialogTriggerProps as BaseAlertDialogTriggerProps,
   AlertDialogViewportProps as BaseAlertDialogViewportProps,
 } from '@base-ui/react/alert-dialog';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 import {
   DialogBackdrop,
   DialogClose,
@@ -23,7 +23,7 @@ import {
   DialogPortal,
   DialogTitle,
   DialogViewport,
-} from '../dialog';
+} from '../dialog/index.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));

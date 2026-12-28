@@ -3,10 +3,10 @@
 import * as React from 'react';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 
-import { atomicRoundShapeClass } from '../../lib/atomic-shape';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { atomicRoundShapeClass } from '../../lib/atomic-shape.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export interface SwitchProps extends Omit<BaseSwitch.Root.Props, 'className'> {
   className?: StateClassName<BaseSwitch.Root.State>;
@@ -45,7 +45,7 @@ export const SwitchThumb = React.forwardRef<HTMLSpanElement, SwitchThumbProps>(f
       className={(state) =>
         cn(
           atomicRoundShapeClass,
-          'bg-city-input data-[checked]:bg-city-background pointer-events-none block shadow-sm transition-colors transition-transform',
+          'bg-city-input data-[checked]:bg-city-background pointer-events-none block shadow-sm transition-colors transition-transform motion-reduce:transition-none',
           switchThumbSizeClasses[size],
           resolveClassName(className, state),
         )
@@ -67,7 +67,7 @@ const SwitchRoot = React.forwardRef<HTMLElement, SwitchProps>(function Switch(
       className={(state) =>
         cn(
           atomicRoundShapeClass,
-          'bg-city-background focus-visible:ring-city-ring focus-visible:ring-offset-city-background data-[checked]:bg-city-primary relative inline-flex shrink-0 items-center transition-colors outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-city-input before:transition-colors before:content-[""] focus-visible:ring-2 focus-visible:ring-offset-2 data-[checked]:before:border-city-primary data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+          'bg-city-background focus-visible:ring-city-ring focus-visible:ring-offset-city-background data-[checked]:bg-city-primary relative inline-flex shrink-0 items-center transition-colors outline-none before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-city-input before:transition-colors motion-reduce:transition-none motion-reduce:before:transition-none before:content-[""] focus-visible:ring-2 focus-visible:ring-offset-2 data-[checked]:before:border-city-primary data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
           switchSizeClasses[size],
           resolveClassName(className, state),
         )

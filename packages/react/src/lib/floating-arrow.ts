@@ -1,4 +1,4 @@
-import { cn } from './cn';
+import { cn } from './cn.js';
 
 export const floatingArrowClasses = cn(
   'relative block h-1.5 w-3 overflow-clip',

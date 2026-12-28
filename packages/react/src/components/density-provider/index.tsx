@@ -3,8 +3,8 @@
 import * as React from 'react';
 import { useRender } from '@base-ui/react/use-render';
 
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { Density } from '../../types';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { Density } from '../../types.js';
 
 export interface DensityProviderState extends Record<string, unknown> {
   density: Density;

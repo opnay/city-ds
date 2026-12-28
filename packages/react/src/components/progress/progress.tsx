@@ -3,9 +3,9 @@
 import * as React from 'react';
 import { Progress as BaseProgress } from '@base-ui/react/progress';
 import { useRender } from '@base-ui/react/use-render';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export type ProgressStatus = 'indeterminate' | 'progressing' | 'complete';
 
@@ -160,7 +160,7 @@ export const ProgressIndicator = React.forwardRef<HTMLDivElement, ProgressIndica
       {...props}
       className={(state) =>
         cn(
-          'bg-city-primary transition-[width] duration-(--city-duration-normal) ease-city-standard data-[indeterminate]:w-2/5 data-[indeterminate]:animate-pulse',
+          'bg-city-primary transition-[width] duration-(--city-duration-normal) ease-city-standard data-[indeterminate]:w-2/5 motion-safe:data-[indeterminate]:animate-pulse motion-reduce:transition-none',
           resolveClassName(className, state),
         )
       }
@@ -279,8 +279,8 @@ export const ProgressCircular = React.forwardRef<SVGSVGElement, ProgressCircular
             />
             <circle
               className={cn(
-                'stroke-city-primary origin-center -rotate-90 transition-[stroke-dashoffset] duration-(--city-duration-normal) ease-city-standard',
-                state.status === 'indeterminate' && 'animate-spin',
+                'stroke-city-primary origin-center -rotate-90 transition-[stroke-dashoffset] duration-(--city-duration-normal) ease-city-standard motion-reduce:transition-none',
+                state.status === 'indeterminate' && 'motion-safe:animate-spin',
               )}
               cx="16"
               cy="16"

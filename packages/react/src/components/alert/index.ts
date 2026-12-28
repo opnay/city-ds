@@ -5,7 +5,7 @@ export {
   AlertDescription,
   AlertRoot,
   AlertTitle,
-} from './alert';
+} from './alert.js';
 export type {
   AlertActionProps,
   AlertDescriptionProps,
@@ -13,4 +13,4 @@ export type {
   AlertState,
   AlertTitleProps,
   AlertVariant,
-} from './alert';
+} from './alert.js';

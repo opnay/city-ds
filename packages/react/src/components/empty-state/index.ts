@@ -6,7 +6,7 @@ export {
   EmptyStateIcon,
   EmptyStateRoot,
   EmptyStateTitle,
-} from './empty-state';
+} from './empty-state.js';
 export type {
   EmptyStateActionsProps,
   EmptyStateDensity,
@@ -15,4 +15,4 @@ export type {
   EmptyStateRootProps,
   EmptyStateState,
   EmptyStateTitleProps,
-} from './empty-state';
+} from './empty-state.js';

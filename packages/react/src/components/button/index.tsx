@@ -7,11 +7,11 @@ import {
   type ButtonState,
 } from '@base-ui/react/button';
 
-import { cn } from '../../lib/cn';
-import { atomicRectShapeClasses } from '../../lib/atomic-shape';
-import { atomicControlTextClasses } from '../../lib/atomic-typography';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { cn } from '../../lib/cn.js';
+import { atomicRectShapeClasses } from '../../lib/atomic-shape.js';
+import { atomicControlTextClasses } from '../../lib/atomic-typography.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 export const BUTTON_VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'destructive'] as const;
 

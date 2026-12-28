@@ -3,10 +3,10 @@
 import * as React from 'react';
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
 
-import { Checkbox, type CheckboxProps } from '../checkbox';
-import { cn } from '../../lib/cn';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+import { Checkbox, type CheckboxProps } from '../checkbox/index.js';
+import { cn } from '../../lib/cn.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 const CheckboxGroupSizeContext = React.createContext<ControlSize>('md');
 

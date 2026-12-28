@@ -23,16 +23,16 @@ import type {
   SelectValueProps as BaseSelectValueProps,
 } from '@base-ui/react/select';
 import { ChevronDown, ChevronUp, Check } from 'lucide-react';
-import { cn } from '../../lib/cn';
+import { cn } from '../../lib/cn.js';
 import {
   outlineFrameBaseClasses,
   outlineFrameHeightClasses,
   outlineFrameSegmentWidthClasses,
   outlineFrameTextClasses,
   outlineFrameValuePaddingClasses,
-} from '../../lib/outline-frame';
-import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name';
-import type { ControlSize } from '../../types';
+} from '../../lib/outline-frame.js';
+import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
+import type { ControlSize } from '../../types.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));
@@ -156,7 +156,7 @@ export const SelectIcon = React.forwardRef<HTMLSpanElement, SelectIconProps>(
         className={classes(
           className,
           cn(
-            'border-city-border text-city-muted-foreground group-hover:bg-city-accent group-hover:text-city-accent-foreground group-active:bg-city-accent-active flex h-full shrink-0 items-center justify-center self-stretch border-l transition-colors [&>svg]:transition-transform data-[popup-open]:[&>svg]:rotate-180',
+            'border-city-border text-city-muted-foreground group-hover:bg-city-accent group-hover:text-city-accent-foreground group-active:bg-city-accent-active flex h-full shrink-0 items-center justify-center self-stretch border-l transition-colors [&>svg]:transition-transform motion-reduce:transition-none motion-reduce:[&>svg]:transition-none data-[popup-open]:[&>svg]:rotate-180',
             outlineFrameSegmentWidthClasses[size],
           ),
         )}

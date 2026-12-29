@@ -14,7 +14,7 @@ Graph는 [Canvas](/components/canvas) 위에 노드, 포트, 연결 경로, 라�
 
 엔진이 연결선의 투명한 클릭 영역을 제공하면 Graph.Edge를 중복 렌더링하지 말고 엔진 경로에 `city-graph-edge`와 `city-graph-edge-selected`를 적용하십시오. 방향 화살표의 SVG marker 및 위치, 라벨 좌표와 히트 영역은 엔진이 관리합니다.
 
-속성은 기존 Field/Input/Panel, 명령은 Toolbar와 Button, 문맥 메뉴는 기존 Menu처럼 실제 역할에 맞는 구성 요소를 사용하십시오. 모든 노드의 속성을 동일한 화면에 억지로 넣지 마십시오.
+속성은 기존 Field/Input/Panel, 명령은 Toolbar와 Button, 문맥 메뉴는 [ContextMenu](/components/context-menu)의 독립 문맥 패턴으로 구성하여 노드와 캔버스의 명령을 분리하십시오. 모든 노드의 속성을 동일한 화면에 억지로 넣지 마십시오.
 
 ## 접근성
 

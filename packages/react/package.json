@@ -68,6 +68,10 @@
       "types": "./dist/components/calendar/index.d.ts",
       "import": "./dist/components/calendar/index.js"
     },
+    "./context-menu": {
+      "types": "./dist/components/context-menu/index.d.ts",
+      "import": "./dist/components/context-menu/index.js"
+    },
     "./csp-provider": {
       "types": "./dist/components/csp-provider/index.d.ts",
       "import": "./dist/components/csp-provider/index.js"

@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, vi } from 'vitest';
 
 window.scrollTo = () => undefined;
 HTMLElement.prototype.scrollIntoView = () => undefined;
@@ -16,6 +16,18 @@ if (!window.matchMedia) {
     removeEventListener: () => undefined,
     removeListener: () => undefined,
   });
+}
+
+// jsdom has no layout observer. Geometry and gesture assertions run in Chromium.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
 }
 
 afterEach(() => {

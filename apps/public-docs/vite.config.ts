@@ -27,6 +27,7 @@ export default defineConfig({
           name: 'jsdom',
           isolate: false,
           environment: 'jsdom',
+          css: { include: [/\.css\?raw$/] },
           include: ['src/**/*.test.{ts,tsx}'],
           maxWorkers: 2,
           setupFiles: ['./src/test-setup.ts'],

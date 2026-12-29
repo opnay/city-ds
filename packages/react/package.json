@@ -250,6 +250,14 @@
     "./article": {
       "types": "./dist/components/article/index.d.ts",
       "import": "./dist/components/article/index.js"
+    },
+    "./canvas": {
+      "types": "./dist/components/canvas/index.d.ts",
+      "import": "./dist/components/canvas/index.js"
+    },
+    "./graph": {
+      "types": "./dist/components/graph/index.d.ts",
+      "import": "./dist/components/graph/index.js"
     }
   },
   "publishConfig": {

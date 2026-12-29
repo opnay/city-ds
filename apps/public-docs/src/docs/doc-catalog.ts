@@ -131,6 +131,30 @@ export const STATIC_DOCS: readonly StaticDocEntry[] = [
 
 export const COMPONENT_DOCS = [
   {
+    category: 'Layout',
+    description: '화이트보드·다이어그램 작업 공간의 배경, 오버레이와 도구 표면을 제공합니다.',
+    importPath: '@opnay/city-ds-react/canvas',
+    keywords: ['캔버스', '화이트보드', '격자', '미니맵', '줌', '편집기', 'canvas'],
+    load: () => import('./components/canvas/index.mdx'),
+    related: ['graph', 'toolbar', 'panel'],
+    selectionGuidance:
+      '편집 공간의 공통 표면을 구성하고 좌표, 확대, 이동과 실제 콘텐츠 처리는 편집 엔진에 맡기십시오.',
+    slug: 'canvas',
+    title: 'Canvas',
+  },
+  {
+    category: 'Data display',
+    description: '노드, 연결점, 연결 경로와 선택·크기 조절의 시각 계약을 제공합니다.',
+    importPath: '@opnay/city-ds-react/graph',
+    keywords: ['그래프', '노드', '연결선', '포트', '다이어그램', '워크플로', 'graph'],
+    load: () => import('./components/graph/index.mdx'),
+    related: ['canvas', 'toolbar', 'panel'],
+    selectionGuidance:
+      '노드 기반 편집기와 읽기 전용 다이어그램에 사용하십시오. 편집 동작과 데이터는 제품 및 그래프 엔진이 소유합니다.',
+    slug: 'graph',
+    title: 'Graph',
+  },
+  {
     category: 'Data display',
     description:
       '프로필 이미지와 로딩 실패 시 이니셜 등 대체 콘텐츠를 원형 또는 사각형으로 표시합니다.',

@@ -219,7 +219,7 @@ UI의 동작·상태·탐색·빈 상태 아이콘은 `lucide-react`를 사용�
 </DensityProvider>
 ```
 
-`DensityProvider`는 `FilterBar`, `FilterPanel`, `Menu`, `ContextMenu`, `Pagination`, `Tabs`, `FileUpload`에 적용됩니다. `Table`은 `size`, `EmptyState`는 `default | compact` density로 조절하십시오. 작은 화면이라는 이유만으로 무조건 compact를 사용하지 마십시오. 터치 정확도와 읽기 용이성이 더 중요할 수 있습니다.
+`DensityProvider`는 `FilterBar`, `FilterPanel`, `Menu`, `ContextMenu`, `TreeView`, `Pagination`, `Tabs`, `FileUpload`에 적용됩니다. `Table`은 `size`, `EmptyState`는 `default | compact` density로 조절하십시오. 작은 화면이라는 이유만으로 무조건 compact를 사용하지 마십시오. 터치 정확도와 읽기 용이성이 더 중요할 수 있습니다.
 
 ### 간격 계약
 
@@ -301,7 +301,10 @@ UI의 동작·상태·탐색·빈 상태 아이콘은 `lucide-react`를 사용�
 | 명령, 링크, 체크·라디오 액션 목록 | `Menu`        | 폼 값을 고르는 드롭다운 대신 사용하지 마십시오.                                         |
 | 우클릭·길게 누르기 명령           | `ContextMenu` | 해당 대상의 명령만 표시하고 명시적인 키보드 접근 경로도 제공하십시오.                   |
 | 큰 결과 집합의 명시적 페이지 이동 | `Pagination`  | 데이터가 적거나 연속 탐색이 더 적합하면 표시하지 마십시오.                              |
+| 계층형 파일·레이어·조직 탐색      | `TreeView`    | 펼침, 탐색 포커스, 선택을 구분하고 실제 명령은 대상별로 연결하십시오.                   |
 | 보조 정보를 펼치고 접기           | `Accordion`   | 주요 정보를 기본적으로 숨기거나 페이지 탐색을 대신하지 마십시오.                        |
+
+TreeView의 항목에는 계층 전체에서 고유하고 안정적인 ID를 지정하십시오. 데이터 관계, 펼침, 현재 포커스, 선택 및 실행을 동일한 상태로 취급하지 마십시오. 하나의 항목을 다루는 탐색에는 단일 선택, 일괄 작업이 필요한 화면에만 다중 선택을 제공하십시오. 계층 관계가 없다면 일반 목록이나 Table을 사용하십시오. 각 항목의 명령은 `renderItem`에서 해당 행을 독립 ContextMenu로 합성하고, 현재 선택과 실행 대상을 혼동하지 마십시오. 동일한 명령에 명시적인 키보드 접근 경로를 제공하십시오. 데이터 조회·저장·이동·권한 정책은 소비자가 소유합니다.
 
 현재 위치, 선택 상태, 돌아갈 경로를 함께 보존하십시오. 긴 breadcrumbs 경로는 의미 있는 중간 항목을 `Ellipsis`로 직접 축약하고 현재 페이지는 링크로 만들지 마십시오.
 

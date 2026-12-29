@@ -15,6 +15,10 @@
   "rules": {
     "react/exhaustive-deps": "warn",
     "react/rules-of-hooks": "error",
+    "react/immutability": "warn",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+    "typescript/no-meaningless-void-operator": "warn",
     "typescript/consistent-type-imports": [
       "error",
       {

@@ -185,12 +185,12 @@ describe('Security block flows', () => {
     const createUrl = vi.fn().mockReturnValue('blob:recovery-codes');
     const revokeUrl = vi.fn();
     vi.stubGlobal('URL', { createObjectURL: createUrl, revokeObjectURL: revokeUrl });
-    const download = vi
-      .spyOn(HTMLAnchorElement.prototype, 'click')
-      .mockImplementation(function (this: HTMLAnchorElement) {
-        expect(this.download).toBe('recovery-codes.txt');
-        expect(this.getAttribute('href')).toBe('blob:recovery-codes');
-      });
+    const download = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      expect(this.download).toBe('recovery-codes.txt');
+      expect(this.getAttribute('href')).toBe('blob:recovery-codes');
+    });
     const downloadButton = screen.getByRole('button', { name: '다운로드' });
     // Only the deferred URL cleanup needs a clock; keep user interactions on real timers.
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });

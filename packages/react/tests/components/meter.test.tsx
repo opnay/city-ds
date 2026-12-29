@@ -62,13 +62,15 @@ describe('Meter', () => {
     const { rerender } = render(view(19));
     const meter = screen.getByRole('meter');
     expect(screen.getByText('부족')).toBeVisible();
-    expect(meter).toHaveStyle('--city-meter-color: var(--city-color-destructive)');
+    expect(meter.style.getPropertyValue('--city-meter-color')).toBe(
+      'var(--city-color-destructive)',
+    );
     rerender(view(20));
     expect(screen.getByText('보통')).toBeVisible();
     expect(meter).toHaveAttribute('aria-valuetext', '20%, 보통');
     rerender(view(100));
     expect(screen.getByText('여유')).toBeVisible();
-    expect(meter).toHaveStyle('--city-meter-color: var(--city-color-success)');
+    expect(meter.style.getPropertyValue('--city-meter-color')).toBe('var(--city-color-success)');
     rerender(view(150));
     expect(meter).toHaveAttribute('aria-valuenow', '100');
     expect(screen.getByText('여유')).toBeVisible();
@@ -86,13 +88,13 @@ describe('Meter', () => {
     }));
     const { rerender } = render(view(10, reversed));
     const meter = screen.getByRole('meter');
-    expect(meter).toHaveStyle('--city-meter-color: var(--city-color-success)');
+    expect(meter.style.getPropertyValue('--city-meter-color')).toBe('var(--city-color-success)');
     rerender(view(60, [ranges[0], ranges[3]]));
-    expect(meter).toHaveStyle('--city-meter-color: var(--city-color-primary)');
+    expect(meter.style.getPropertyValue('--city-meter-color')).toBe('var(--city-color-primary)');
     expect(meter.querySelector('[data-city-meter-range-label]')).toBeNull();
     expect(meter).toHaveAttribute('aria-valuetext', '60%');
     rerender(view(10, []));
-    expect(meter).toHaveStyle('--city-meter-color: var(--city-color-primary)');
+    expect(meter.style.getPropertyValue('--city-meter-color')).toBe('var(--city-color-primary)');
     expect(meter.querySelector('[data-city-meter-range-label]')).toBeNull();
   });
 
@@ -116,7 +118,7 @@ describe('Meter', () => {
     );
     const meter = screen.getByRole('meter');
     expect(meter).toHaveAttribute('aria-valuetext', '50%, 맞춤 구간');
-    expect(meter).toHaveStyle('--city-meter-color: rebeccapurple');
+    expect(meter.style.getPropertyValue('--city-meter-color')).toBe('rebeccapurple');
   });
 
   it('preserves explicit value text, user styles, and RangeLabel render/ref composition', () => {
@@ -133,7 +135,7 @@ describe('Meter', () => {
       </Meter.Root>,
     );
     expect(screen.getByRole('meter')).toHaveAttribute('aria-valuetext', '서른 개');
-    expect(screen.getByRole('meter')).toHaveStyle('--city-meter-color: orange');
+    expect(screen.getByRole('meter').style.getPropertyValue('--city-meter-color')).toBe('orange');
     expect(screen.getByTestId('range-label').tagName).toBe('STRONG');
     expect(ref.current).toBe(screen.getByTestId('range-label'));
   });
@@ -147,7 +149,7 @@ describe('Meter', () => {
       </Meter.Root>,
     );
     const inner = screen.getByRole('meter', { name: 'Inner' });
-    expect(inner).toHaveStyle('--city-meter-color: var(--city-color-primary)');
+    expect(inner.style.getPropertyValue('--city-meter-color')).toBe('var(--city-color-primary)');
     expect(inner.querySelector('[data-city-meter-range-label]')).toBeNull();
     expect(inner).toHaveAttribute('aria-valuetext', '50%');
   });

@@ -20,6 +20,10 @@ export type ArticleProps = Omit<
     className?: string;
   };
 
+function footnoteBackText(rereferenceIndex: number): string {
+  return rereferenceIndex > 1 ? `본문 ${rereferenceIndex}로 돌아가기` : '본문으로 돌아가기';
+}
+
 function getMarkdownComponents(footnoteLabelId: string): Components {
   return {
     a: ({ node, ...props }) => (
@@ -79,10 +83,9 @@ export const Article = React.forwardRef<HTMLElement, ArticleProps>(function Arti
         remarkPlugins={[remarkGfm]}
         remarkRehypeOptions={{
           clobberPrefix: footnotePrefix,
-          footnoteBackContent: (_, rereferenceIndex) =>
-            rereferenceIndex > 1 ? `본문 ${rereferenceIndex}로 돌아가기` : '본문으로 돌아가기',
+          footnoteBackContent: (_, rereferenceIndex) => footnoteBackText(rereferenceIndex),
           footnoteBackLabel: (referenceIndex, rereferenceIndex) =>
-            `각주 ${referenceIndex + 1}의 본문 참조 ${rereferenceIndex}로 돌아가기`,
+            `${footnoteBackText(rereferenceIndex)} (각주 ${referenceIndex + 1}의 본문 참조 ${rereferenceIndex})`,
           footnoteLabel: '각주',
           footnoteLabelProperties: {},
         }}

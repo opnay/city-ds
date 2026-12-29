@@ -9,3 +9,4 @@ coverage
 # Local browser test failure artifacts
 __screenshots__
 .vitest-attachments
+.vitest/

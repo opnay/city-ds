@@ -4,6 +4,8 @@ import * as React from 'react';
 import {
   DayFlag,
   DayPicker,
+  formatDay,
+  labelDayButton,
   SelectionState,
   UI,
   type ChevronProps,
@@ -235,6 +237,10 @@ export function Calendar({
 
   const resolvedAriaLabel = ariaLabel ?? (ariaLabelledBy ? undefined : 'Calendar');
   const resolvedLabels: Partial<Labels> = {
+    labelDayButton: (date, modifiers, options, dateLib) => {
+      const visibleDay = (formatters?.formatDay ?? formatDay)(date, options, dateLib);
+      return `${visibleDay}, ${labelDayButton(date, modifiers, options, dateLib)}`;
+    },
     labelNav: () => `${resolvedAriaLabel ?? 'Calendar'} navigation`,
     ...labels,
   };

@@ -79,7 +79,7 @@ describe('Article', () => {
       }
       for (const backLink of backLinks) {
         expect(backLink).toHaveTextContent('본문');
-        expect(backLink).toHaveAccessibleName(/각주 1의 본문 참조/);
+        expect(backLink).toHaveAccessibleName(/본문(?: \d+로|으로) 돌아가기 \(각주 1의 본문 참조/);
         expect(article.querySelector(backLink.getAttribute('href')!)).toBeInTheDocument();
       }
     }

@@ -132,7 +132,7 @@ export default function ContentExample({ format = 'markdown' }: { format?: 'mark
             <li id="article-note">
               각주는 본문 뒤에 표시됩니다.{' '}
               <a
-                aria-label="각주 1의 본문 참조 1로 돌아가기"
+                aria-label="본문으로 돌아가기 (각주 1의 본문 참조 1)"
                 data-footnote-backref
                 href="#article-note-ref"
               >

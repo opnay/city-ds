@@ -1,0 +1,17 @@
+import { pageData } from './page-data';
+
+<ComponentReference data={pageData} />
+
+## 사용 기준
+
+Resizable은 사이드바와 편집기 또는 편집기와 결과 영역처럼 사용자가 두 고정 영역의 공간을 나눠야 할 때 사용합니다. 단순 경계는 [Divider](/components/divider), 떠 있는 도구판은 [Canvas](/components/canvas)의 Overlay를 사용하십시오.
+
+Root의 직접 자식은 Panel, Handle, Panel 순서로 구성합니다. `orientation`은 패널 배치 방향입니다. 세로 배치에서는 Root의 높이를 제한하십시오. Panel의 콘텐츠는 내부에서 스크롤됩니다.
+
+크기는 핸들을 뺀 가용 공간 중 첫 번째 Panel의 비율(%)입니다. `minSize`와 `maxSize`는 같은 단위를 사용합니다. 특정 픽셀 최소 폭이나 작은 화면에서 단일 열로 전환하는 요구는 앱이 소유합니다. Controlled `size`의 상태와 크기 저장은 앱에서 처리하며 영구 저장에는 `onSizeChangeEnd`를 사용하십시오. 중단된 포인터 제스처는 시작 크기로 복원하며 완료 콜백을 실행하지 않습니다.
+
+핸들의 너비·높이는 `--city-resizable-handle-size`를 사용합니다. 터치 환경에서는 구분선 자체의 시각적 두께를 유지하며 조작 영역을 넓힙니다.
+
+## 접근성
+
+Handle의 이름과 첫 번째 Panel을 가리키는 `aria-controls`를 제공하십시오. 핸들의 ARIA 방향은 보이는 구분선의 방향입니다. 좌우 배치에서 좌우 방향키, 상하 배치에서 상하 방향키로 조절하며 Home/End는 허용된 최소·최대 크기로 이동합니다. Tab으로 핸들에 포커스할 수 있고 포인터 조절 후에도 포커스를 유지합니다.

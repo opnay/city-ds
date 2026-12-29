@@ -69,3 +69,4 @@ export * from './components/commentary/index.js';
 export * from './components/agent-activity/index.js';
 export * from './components/canvas/index.js';
 export * from './components/graph/index.js';
+export * from './components/resizable/index.js';

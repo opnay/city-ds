@@ -259,6 +259,10 @@
       "types": "./dist/components/canvas/index.d.ts",
       "import": "./dist/components/canvas/index.js"
     },
+    "./resizable": {
+      "types": "./dist/components/resizable/index.d.ts",
+      "import": "./dist/components/resizable/index.js"
+    },
     "./graph": {
       "types": "./dist/components/graph/index.d.ts",
       "import": "./dist/components/graph/index.js"

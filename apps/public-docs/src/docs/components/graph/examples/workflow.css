@@ -1,0 +1,7 @@
+.city-workflow-example .react-flow__attribution a {
+  color: var(--city-color-muted-foreground);
+}
+
+.city-workflow-example .react-flow__handle {
+  z-index: 1;
+}

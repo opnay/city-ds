@@ -5,6 +5,8 @@ import { renderDocs } from '../test/render-docs';
 import { COMPONENT_DOCS } from './doc-catalog';
 
 const WIDE_PREVIEW_COUNTS: Readonly<Record<string, number>> = {
+  canvas: 1,
+  graph: 2,
   article: 3,
   commentary: 2,
   'agent-activity': 4,

@@ -437,3 +437,78 @@
     transform: translateX(100%);
   }
 }
+
+/* Drawing geometry and gestures belong to the consumer. These visual classes also
+ * compose with engine-owned SVG paths, ports and resize controls. */
+@layer components {
+  .city-canvas {
+    --city-canvas-grid-color: var(--city-color-border);
+    --city-canvas-grid-size: var(--city-space-5);
+    --city-canvas-selection-fill: color-mix(in oklch, var(--city-color-ring) 12%, transparent);
+    --city-graph-edge-color: var(--city-color-muted-foreground);
+    --city-graph-edge-selected-color: var(--city-color-ring);
+  }
+
+  .city-canvas-background {
+    background-size: var(--city-canvas-grid-size, var(--city-space-5))
+      var(--city-canvas-grid-size, var(--city-space-5));
+  }
+
+  .city-canvas-background[data-grid='dots'] {
+    background-image: radial-gradient(
+      var(--city-canvas-grid-color, var(--city-color-border)) 1px,
+      transparent 1px
+    );
+  }
+
+  .city-canvas-background[data-grid='lines'] {
+    background-image:
+      linear-gradient(
+        to right,
+        var(--city-canvas-grid-color, var(--city-color-border)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        var(--city-canvas-grid-color, var(--city-color-border)) 1px,
+        transparent 1px
+      );
+  }
+}
+
+/* Unlayered engine-facing styles take precedence over third-party default layers.
+ * The app remains responsible for each element's position and hit target. */
+.city-graph-port {
+  box-sizing: border-box;
+  inline-size: var(--city-space-2-5);
+  block-size: var(--city-space-2-5);
+  border: 1px solid var(--city-color-muted-foreground);
+  border-radius: var(--city-radius-full);
+  background: var(--city-color-surface-raised);
+}
+
+.city-graph-port:is([data-connected], :hover, :focus-visible) {
+  border-color: var(--city-color-ring);
+  background: var(--city-color-ring);
+}
+
+.city-graph-edge {
+  fill: none;
+  stroke: var(--city-graph-edge-color, var(--city-color-muted-foreground));
+  stroke-width: 1.5;
+}
+
+.city-graph-edge:is([data-selected], .city-graph-edge-selected) {
+  stroke: var(--city-graph-edge-selected-color, var(--city-color-ring));
+  stroke-width: 2;
+}
+
+.city-graph-resize-handle {
+  border-color: var(--city-color-ring);
+  border-radius: var(--city-radius-xs);
+  background: var(--city-color-surface-raised);
+}
+
+.city-graph-resize-line {
+  border-color: var(--city-color-ring);
+}

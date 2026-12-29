@@ -66,3 +66,5 @@ export * from './components/timeline/index.js';
 export * from './components/stepper/index.js';
 export * from './components/commentary/index.js';
 export * from './components/agent-activity/index.js';
+export * from './components/canvas/index.js';
+export * from './components/graph/index.js';

@@ -227,6 +227,12 @@ UI의 동작·상태·탐색·빈 상태 아이콘은 `lucide-react`를 사용�
 
 세부 계약과 적용 기준은 Public Docs의 `/patterns` 문서에서 Component Spacing과 Layout Spacing을 참고하십시오.
 
+## 편집 작업 공간
+
+화이트보드, 워크플로 편집기와 다이어그램에는 Canvas.Root와 Viewport를 사용하십시오. 작업 공간 격자, 부동 도구·미니맵 표면은 Canvas.Background, Overlay, Panel로 통일하고, 실제 명령은 Toolbar와 Button을 조합하십시오. 노드와 연결 요소는 Graph.Node, NodeHeader, NodeBody, Port, Edge, EdgeLabel을 사용하십시오.
+
+선택·드래그·크기 조절 표시에는 Graph의 상태와 CSS 클래스를 연결하십시오. 그래프 엔진이 이미 제공하는 좌표 계산, 확대·이동, 연결, hit target과 접근성 동작을 다시 구현하지 마십시오. 상태·undo·저장·편집 권한은 소비 앱 또는 엔진이 소유합니다. Public Docs의 Canvas와 Graph 문서에는 각각 엔진 독립 작업 공간 및 실제 React Flow 편집 예제가 있습니다.
+
 ## 컴포넌트 선택
 
 ### 액션과 선택

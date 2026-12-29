@@ -60,6 +60,37 @@ describe('Canvas and Graph', () => {
     );
   });
 
+  it('lays out overlay children horizontally by default and vertically when requested', () => {
+    const ref = React.createRef<HTMLDivElement>();
+    const { rerender } = render(
+      <Canvas.Overlay ref={ref} position="bottom-end">
+        <button>Zoom in</button>
+        <button>Zoom out</button>
+      </Canvas.Overlay>,
+    );
+    expect(ref.current).toHaveAttribute('data-orientation', 'horizontal');
+    expect(ref.current).toHaveClass('flex', 'flex-row', 'end-3', 'bottom-3');
+    rerender(
+      <Canvas.Overlay
+        ref={ref}
+        position="bottom-end"
+        orientation="vertical"
+        render={<Canvas.Panel />}
+      >
+        <button>Zoom in</button>
+        <button>Zoom out</button>
+      </Canvas.Overlay>,
+    );
+    expect(ref.current).toHaveAttribute('data-position', 'bottom-end');
+    expect(ref.current).toHaveAttribute('data-orientation', 'vertical');
+    expect(ref.current).toHaveAttribute('data-city-canvas-panel');
+    expect(ref.current).toHaveClass('flex-col', 'end-3', 'bottom-3');
+    expect(ref.current).not.toHaveClass('flex-row');
+    rerender(<Canvas.Overlay ref={ref} orientation="vertical" className="flex-row" />);
+    expect(ref.current).toHaveClass('flex-row');
+    expect(ref.current).not.toHaveClass('flex-col');
+  });
+
   it('uses external node and port state without creating its own selection or gestures', () => {
     const ref = React.createRef<HTMLDivElement>();
     const action = vi.fn();

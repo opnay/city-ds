@@ -48,7 +48,7 @@ export const GraphNodeHeader = React.forwardRef<HTMLDivElement, GraphNodeHeaderP
       props: {
         ...props,
         className: cn(
-          'city-text-supporting border-city-border flex min-w-0 items-center gap-2 border-b px-3 py-2 font-medium',
+          'city-text-supporting border-city-border flex min-w-0 items-center gap-2 px-3 py-2 font-medium',
           className,
         ),
         'data-city-graph-node-header': '',

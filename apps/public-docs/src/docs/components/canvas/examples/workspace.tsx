@@ -1,4 +1,9 @@
-import { Canvas, type CanvasGrid, type CanvasOverlayPosition } from '@opnay/city-ds-react/canvas';
+import {
+  Canvas,
+  type CanvasGrid,
+  type CanvasOverlayOrientation,
+  type CanvasOverlayPosition,
+} from '@opnay/city-ds-react/canvas';
 import { Button } from '@opnay/city-ds-react/button';
 import { Panel } from '@opnay/city-ds-react/panel';
 import { Grid2X2, Grip, Minus } from 'lucide-react';
@@ -6,8 +11,10 @@ import { useState } from 'react';
 
 export default function WorkspaceExample({
   position = 'bottom-start',
+  orientation = 'horizontal',
 }: {
   position?: CanvasOverlayPosition;
+  orientation?: CanvasOverlayOrientation;
 }) {
   const [mode, setMode] = useState<CanvasGrid>('dots');
 
@@ -32,36 +39,38 @@ export default function WorkspaceExample({
             </Panel.Root>
           </Canvas.Panel>
         </div>
-        <Canvas.Overlay position={position}>
-          <Canvas.Panel className="flex gap-1 p-1">
-            <Button
-              iconOnly
-              variant={mode === 'dots' ? 'secondary' : 'ghost'}
-              aria-label="점 격자"
-              aria-pressed={mode === 'dots'}
-              onClick={() => setMode('dots')}
-            >
-              <Grip size={16} aria-hidden="true" />
-            </Button>
-            <Button
-              iconOnly
-              variant={mode === 'lines' ? 'secondary' : 'ghost'}
-              aria-label="선 격자"
-              aria-pressed={mode === 'lines'}
-              onClick={() => setMode('lines')}
-            >
-              <Grid2X2 size={16} aria-hidden="true" />
-            </Button>
-            <Button
-              iconOnly
-              variant={mode === 'none' ? 'secondary' : 'ghost'}
-              aria-label="격자 숨기기"
-              aria-pressed={mode === 'none'}
-              onClick={() => setMode('none')}
-            >
-              <Minus size={16} aria-hidden="true" />
-            </Button>
-          </Canvas.Panel>
+        <Canvas.Overlay
+          position={position}
+          orientation={orientation}
+          render={<Canvas.Panel className="gap-1 p-1" />}
+        >
+          <Button
+            iconOnly
+            variant={mode === 'dots' ? 'secondary' : 'ghost'}
+            aria-label="점 격자"
+            aria-pressed={mode === 'dots'}
+            onClick={() => setMode('dots')}
+          >
+            <Grip size={16} aria-hidden="true" />
+          </Button>
+          <Button
+            iconOnly
+            variant={mode === 'lines' ? 'secondary' : 'ghost'}
+            aria-label="선 격자"
+            aria-pressed={mode === 'lines'}
+            onClick={() => setMode('lines')}
+          >
+            <Grid2X2 size={16} aria-hidden="true" />
+          </Button>
+          <Button
+            iconOnly
+            variant={mode === 'none' ? 'secondary' : 'ghost'}
+            aria-label="격자 숨기기"
+            aria-pressed={mode === 'none'}
+            onClick={() => setMode('none')}
+          >
+            <Minus size={16} aria-hidden="true" />
+          </Button>
         </Canvas.Overlay>
       </Canvas.Viewport>
     </Canvas.Root>

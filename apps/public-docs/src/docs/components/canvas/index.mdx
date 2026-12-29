@@ -6,7 +6,9 @@ import { pageData } from './page-data';
 
 Canvas는 화이트보드, 다이어그램, 워크플로 편집기가 공유하는 작업 공간의 시각 계약입니다. Root에 가용 높이를 지정하고 Viewport 안에 엔진·배경·고정 오버레이를 배치하십시오. 화면 폭이 줄어들면 속성 패널을 Viewport 밖으로 재배치하십시오.
 
-격자 간격은 `--city-canvas-grid-size`, 색상은 `--city-canvas-grid-color`를 사용합니다. 보드가 확대·이동될 때 격자도 이동해야 한다면 Canvas.Background 대신 그래프 엔진의 배경을 사용하고 같은 토큰으로 스타일을 맞추십시오. 두 배경을 중복으로 표시하지 마십시오.
+Overlay의 `orientation`은 `position`과 독립적으로 직접 자식의 가로·세로 배치를 선택합니다. 가로가 기본이며, 부동 도구의 시각 표면과 합성할 때는 `render={<Canvas.Panel />}`을 사용하십시오.
+
+격자 간격은 `--city-canvas-grid-size`, 색상은 `--city-canvas-grid-color`를 사용합니다. 보드가 확대·이동될 때 격자도 이동해야 한다면 Canvas.Background 대신 그래프 엔진의 배경을 사용하고 같은 토큰으로 스타일을 맞추십시오. 두 배경을 중복으로 표시하지 마십시오. 편집 가능한 그래프는 기본 20 × 20 좌표 단위 스냅을 사용하고, 표시 격자와 스냅 간격을 일치시키십시오.
 
 직접 확대·이동·드래그·좌표 계산을 구현하지 않습니다. 이러한 상태와 undo, 저장, 권한은 소비 앱 및 편집 엔진이 소유합니다. 실행 가능한 노드 편집 예제는 [Graph](/components/graph)를 확인하십시오.
 

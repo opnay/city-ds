@@ -43,10 +43,54 @@ describe('Canvas and Graph browser interaction', () => {
     const unselectedNode = container.querySelector('[data-city-graph-node]:not([data-selected])')!;
     expect(getComputedStyle(selectedNode).outlineWidth).toBe('2px');
     expect(getComputedStyle(unselectedNode).outlineStyle).toBe('none');
+    const detailed = Array.from(container.querySelectorAll('[data-city-graph-node]')).find((node) =>
+      node.querySelector('[data-city-graph-node-body]'),
+    )!;
+    expect(container.querySelectorAll('[data-city-graph-node]')).toHaveLength(3);
+    expect(selectedNode.querySelector('[data-city-graph-node-body]')).toBeNull();
+    expect(selectedNode.getBoundingClientRect().width).toBeLessThan(
+      detailed.getBoundingClientRect().width,
+    );
+    expect(selectedNode.getBoundingClientRect().height).toBeLessThan(
+      detailed.getBoundingClientRect().height,
+    );
+    expect(
+      getComputedStyle(selectedNode.querySelector('[data-city-graph-node-header]')!)
+        .borderBottomWidth,
+    ).toBe('0px');
+    expect(
+      getComputedStyle(detailed.querySelector('[data-city-graph-node-header]')!).borderBottomWidth,
+    ).toBe('1px');
     const edge = container.querySelector('[data-city-graph-edge]')!;
     expect(getComputedStyle(edge).strokeWidth).toBe('2px');
     expect(getComputedStyle(edge).stroke).not.toBe('none');
   });
+
+  it.each(['horizontal', 'vertical'] as const)(
+    'lays out overlay controls in %s orientation',
+    (orientation) => {
+      const { container } = render(
+        <WorkspaceExample position="bottom-end" orientation={orientation} />,
+      );
+      const overlay = container.querySelector<HTMLElement>('[data-city-canvas-overlay]')!;
+      const buttons = Array.from(overlay.querySelectorAll('button'), (button) =>
+        button.getBoundingClientRect(),
+      );
+      const first = buttons[0]!;
+      const second = buttons[1]!;
+      expect(getComputedStyle(overlay).flexDirection).toBe(
+        orientation === 'horizontal' ? 'row' : 'column',
+      );
+      expect(overlay).toHaveAttribute('data-position', 'bottom-end');
+      if (orientation === 'horizontal') {
+        expect(second.x).toBeGreaterThan(first.x);
+        expect(second.y).toBe(first.y);
+      } else {
+        expect(second.x).toBe(first.x);
+        expect(second.y).toBeGreaterThan(first.y);
+      }
+    },
+  );
 
   it('moves and connects real nodes with the engine and changes zoom through the toolbar', async () => {
     const { container } = render(
@@ -58,6 +102,12 @@ describe('Canvas and Graph browser interaction', () => {
     await expect.poll(() => container.querySelectorAll('.react-flow__edge').length).toBe(1);
     const process = findNode(container, 'process');
     const finish = findNode(container, 'finish');
+    const finishHeader = finish.querySelector('[data-city-graph-node-header]')!;
+    expect(finish.querySelector('[data-city-graph-node-body]')).toBeNull();
+    expect(getComputedStyle(finishHeader).borderBottomWidth).toBe('0px');
+    expect(finish.getBoundingClientRect().height).toBeLessThan(
+      process.getBoundingClientRect().height,
+    );
     const location = process.style.transform;
     const rect = process.getBoundingClientRect();
 
@@ -68,6 +118,16 @@ describe('Canvas and Graph browser interaction', () => {
       '[/MouseLeft]',
     ]);
     await expect.poll(() => process.style.transform).not.toBe(location);
+    const { m41: x, m42: y } = new DOMMatrixReadOnly(process.style.transform);
+    expect(x % 20).toBe(0);
+    expect(y % 20).toBe(0);
+    expect(y).toBeGreaterThan(0);
+    const background = container.querySelector('.react-flow__background pattern');
+    expect(background).not.toBeNull();
+    const gridWidth = Number(background?.getAttribute('width'));
+    const gridHeight = Number(background?.getAttribute('height'));
+    expect(gridWidth).toBeCloseTo(gridHeight);
+    expect(Math.abs(gridWidth - (20 * zoomValue(container)) / 100)).toBeLessThan(0.2);
     await expect
       .element(page.getByRole('status', { name: '선택 상태' }))
       .toHaveTextContent('1개 노드 선택');

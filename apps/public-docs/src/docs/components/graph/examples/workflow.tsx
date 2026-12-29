@@ -35,23 +35,26 @@ import { Panel } from '@opnay/city-ds-react/panel';
 import { Toolbar } from '@opnay/city-ds-react/toolbar';
 import { Maximize, Hand, Minus, Network, Plus, Zap } from 'lucide-react';
 
-type WorkflowNode = Node<{ title: string; description: string }, 'city'>;
+type WorkflowNode = Node<{ title: string; description?: string }, 'city'>;
 type WorkflowEdge = Edge<{ label?: string }, 'city'>;
+
+const GRID_SIZE = 20;
+const SNAP_GRID: [number, number] = [GRID_SIZE, GRID_SIZE];
 
 const initialNodes: WorkflowNode[] = [
   {
     id: 'start',
     type: 'city',
     position: { x: 0, y: 0 },
-    width: 164,
-    height: 92,
-    data: { title: '입력', description: '이벤트 수신' },
+    width: 112,
+    height: 40,
+    data: { title: '입력' },
     ariaLabel: '입력 노드',
   },
   {
     id: 'process',
     type: 'city',
-    position: { x: 230, y: 0 },
+    position: { x: GRID_SIZE * 11, y: 0 },
     width: 164,
     height: 92,
     data: { title: '처리', description: '요청 검증' },
@@ -60,10 +63,10 @@ const initialNodes: WorkflowNode[] = [
   {
     id: 'finish',
     type: 'city',
-    position: { x: 460, y: 0 },
-    width: 164,
-    height: 92,
-    data: { title: '완료', description: '결과 발행' },
+    position: { x: GRID_SIZE * 22, y: 0 },
+    width: 112,
+    height: 40,
+    data: { title: '완료' },
     ariaLabel: '완료 노드',
   },
 ];
@@ -91,7 +94,7 @@ function WorkflowCard({ data, selected, dragging }: NodeProps<WorkflowNode>) {
         <Zap size={14} aria-hidden="true" />
         <span className="min-w-0 truncate">{data.title}</span>
       </Graph.NodeHeader>
-      <Graph.NodeBody>{data.description}</Graph.NodeBody>
+      {data.description && <Graph.NodeBody>{data.description}</Graph.NodeBody>}
       <Graph.Port
         connected={inputConnections.length > 0}
         render={<Handle type="target" position={Position.Left} />}
@@ -102,8 +105,8 @@ function WorkflowCard({ data, selected, dragging }: NodeProps<WorkflowNode>) {
       />
       <NodeResizer
         isVisible={selected}
-        minWidth={144}
-        minHeight={80}
+        minWidth={data.description ? 144 : 96}
+        minHeight={data.description ? 80 : 40}
         handleClassName="city-graph-resize-handle"
         lineClassName="city-graph-resize-line"
       />
@@ -195,6 +198,8 @@ function WorkflowEditor({ minimap }: { minimap: boolean }) {
             zoomOnScroll={false}
             minZoom={0.3}
             maxZoom={1.8}
+            snapToGrid
+            snapGrid={SNAP_GRID}
             fitView
             fitViewOptions={{ padding: 0.18 }}
             attributionPosition="bottom-left"
@@ -211,7 +216,7 @@ function WorkflowEditor({ minimap }: { minimap: boolean }) {
           >
             <Background
               color="var(--city-canvas-grid-color)"
-              gap={20}
+              gap={GRID_SIZE}
               size={1.25}
               variant={BackgroundVariant.Dots}
             />

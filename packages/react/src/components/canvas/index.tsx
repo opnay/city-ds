@@ -88,6 +88,7 @@ export const CANVAS_OVERLAY_POSITIONS = [
 ] as const;
 
 export type CanvasOverlayPosition = (typeof CANVAS_OVERLAY_POSITIONS)[number];
+export type CanvasOverlayOrientation = 'horizontal' | 'vertical';
 
 const overlayPositions: Record<CanvasOverlayPosition, string> = {
   'top-start': 'start-3 top-3',
@@ -101,10 +102,14 @@ const overlayPositions: Record<CanvasOverlayPosition, string> = {
 export interface CanvasOverlayProps extends Omit<useRender.ComponentProps<'div'>, 'className'> {
   className?: string;
   position?: CanvasOverlayPosition;
+  orientation?: CanvasOverlayOrientation;
 }
 
 export const CanvasOverlay = React.forwardRef<HTMLDivElement, CanvasOverlayProps>(
-  function CanvasOverlay({ className, position = 'top-start', render, ...props }, ref) {
+  function CanvasOverlay(
+    { className, position = 'top-start', orientation = 'horizontal', render, ...props },
+    ref,
+  ) {
     return useRender({
       defaultTagName: 'div',
       ref,
@@ -112,12 +117,14 @@ export const CanvasOverlay = React.forwardRef<HTMLDivElement, CanvasOverlayProps
       props: {
         ...props,
         className: cn(
-          'absolute z-10 max-w-[calc(100%-1.5rem)]',
+          'absolute z-10 flex max-w-[calc(100%-1.5rem)]',
+          orientation === 'vertical' ? 'flex-col' : 'flex-row',
           overlayPositions[position],
           className,
         ),
         'data-city-canvas-overlay': '',
         'data-position': position,
+        'data-orientation': orientation,
       },
     });
   },

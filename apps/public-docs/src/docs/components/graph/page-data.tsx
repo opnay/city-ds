@@ -29,7 +29,7 @@ export const pageData = {
     {
       name: 'Graph.NodeHeader / NodeBody',
       type: 'div props + render',
-      description: '노드의 이름과 간결한 상세 정보를 배치합니다.',
+      description: 'Header만 사용하면 작은 노드, Body를 추가하면 분리선이 있는 상세 노드가 됩니다.',
     },
     {
       name: 'Graph.Port connected',

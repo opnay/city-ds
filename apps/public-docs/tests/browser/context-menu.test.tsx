@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { cdp, page, userEvent } from 'vitest/browser';
 
 import ContextMenuActionsExample from '../../src/docs/components/context-menu/examples/actions';
+import CanvasContextMenuExample from '../../src/docs/components/context-menu/examples/canvas';
 
 describe('ContextMenu browser interactions', () => {
   it('opens at a real right-click, supports keyboard commands and has an equivalent visible menu', async () => {
@@ -123,6 +124,134 @@ describe('ContextMenu browser interactions', () => {
       });
       touching = false;
       expect(screen.getByRole('menu')).toBeVisible();
+    } finally {
+      if (touching) {
+        await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+      }
+      await session.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    }
+  });
+});
+
+describe('nested Canvas and Graph context menus', () => {
+  it('opens only the target menu, preserves command scope, and restores target focus', async () => {
+    render(<CanvasContextMenuExample />);
+    const canvas = page.getByRole('group', { name: /^캔버스$/ });
+    const first = page.getByRole('group', { name: '입력 노드' });
+    const second = page.getByRole('group', { name: '처리 노드' });
+
+    await userEvent.click(first, { button: 'right', position: { x: 16, y: 45 } });
+    await expect.element(page.getByRole('menu', { name: '입력 노드 명령' })).toBeVisible();
+    expect(screen.getAllByRole('menu')).toHaveLength(1);
+    expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(1);
+    expect(screen.queryByRole('menuitem', { name: '노드 추가' })).not.toBeInTheDocument();
+    await userEvent.keyboard('[Home][Enter]');
+    await expect.element(page.getByRole('status')).toHaveTextContent('입력 노드: 복제');
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(screen.getByRole('group', { name: '입력 노드' }));
+
+    await userEvent.click(second, { button: 'right', position: { x: 16, y: 45 } });
+    await expect.element(page.getByRole('menu', { name: '처리 노드 명령' })).toBeVisible();
+    expect(screen.getAllByRole('menu')).toHaveLength(1);
+    expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(1);
+    await userEvent.keyboard('[Escape]');
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(screen.getByRole('group', { name: '처리 노드' }));
+    expect(screen.getByRole('status')).toHaveTextContent('입력 노드: 복제');
+
+    await userEvent.click(canvas, { button: 'right', position: { x: 16, y: 155 } });
+    await expect.element(page.getByRole('menu', { name: '캔버스 명령' })).toBeVisible();
+    expect(screen.getAllByRole('menu')).toHaveLength(1);
+    expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(1);
+    expect(screen.queryByRole('menuitem', { name: '복제' })).not.toBeInTheDocument();
+    await userEvent.keyboard('[Home][Enter]');
+    await expect.element(page.getByRole('status')).toHaveTextContent('캔버스: 노드 추가');
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+    await expect
+      .poll(() => document.activeElement)
+      .toBe(screen.getByRole('group', { name: /^캔버스$/ }));
+
+    // A modal menu must close before another target can receive a pointer press.
+    const secondBounds = screen.getByRole('group', { name: '처리 노드' }).getBoundingClientRect();
+    const frame = window.frameElement?.getBoundingClientRect();
+    await userEvent.click(canvas, { button: 'right', position: { x: 16, y: 155 } });
+    await expect.element(page.getByRole('menu', { name: '캔버스 명령' })).toBeVisible();
+    // Base UI protects an opening context menu from its initiating pointer event for 500ms.
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    const point = {
+      x: secondBounds.left + 16 + (frame?.left ?? 0),
+      y: secondBounds.top + 45 + (frame?.top ?? 0),
+    };
+    const session = cdp();
+    await session.send('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      button: 'left',
+      clickCount: 1,
+      ...point,
+    });
+    await session.send('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      button: 'left',
+      clickCount: 1,
+      ...point,
+    });
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+    expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(0);
+    await userEvent.click(second, { button: 'right', position: { x: 16, y: 45 } });
+    await expect.element(page.getByRole('menu', { name: '처리 노드 명령' })).toBeVisible();
+    expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(1);
+    await userEvent.keyboard('[Escape]');
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+
+    const visible = screen.getByRole('button', { name: '처리 노드 작업 더 보기' });
+    visible.focus();
+    await userEvent.keyboard('[Enter]');
+    await expect.element(page.getByRole('menu', { name: '처리 노드 명령' })).toBeVisible();
+    expect(screen.getAllByRole('menu')).toHaveLength(1);
+    expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(1);
+    await userEvent.keyboard('[End][Enter]');
+    await expect.element(page.getByRole('status')).toHaveTextContent('처리 노드: 삭제');
+    await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+    await expect.poll(() => document.activeElement).toBe(visible);
+  });
+
+  it('opens only the deepest touch target on long press', async () => {
+    render(<CanvasContextMenuExample />);
+    const bounds = screen.getByRole('group', { name: '처리 노드' }).getBoundingClientRect();
+    const frame = window.frameElement?.getBoundingClientRect();
+    const point = {
+      x: bounds.left + 16 + (frame?.left ?? 0),
+      y: bounds.top + 45 + (frame?.top ?? 0),
+    };
+    const session = cdp();
+    await session.send('Emulation.setTouchEmulationEnabled', {
+      enabled: true,
+      maxTouchPoints: 1,
+    });
+    let touching = false;
+    try {
+      await session.send('Input.dispatchTouchEvent', {
+        type: 'touchStart',
+        touchPoints: [point],
+      });
+      touching = true;
+      await expect
+        .element(page.getByRole('menu', { name: '처리 노드 명령' }), {
+          timeout: 2000,
+        })
+        .toBeVisible();
+      await session.send('Input.dispatchTouchEvent', {
+        type: 'touchEnd',
+        touchPoints: [],
+      });
+      touching = false;
+      expect(screen.getAllByRole('menu')).toHaveLength(1);
+      expect(document.querySelectorAll('[role="menu"][data-open]')).toHaveLength(1);
+      expect(screen.queryByRole('menuitem', { name: '노드 추가' })).not.toBeInTheDocument();
     } finally {
       if (touching) {
         await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });

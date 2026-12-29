@@ -185,8 +185,19 @@ describe('ScrollArea', () => {
     await waitFor(() => expect(verticalScrollbar).toHaveAttribute('data-hovering', ''));
     expect(verticalScrollbar).toHaveClass('data-[hovering]:opacity-100');
 
-    fireEvent.pointerDown(verticalScrollbar, { button: 0, clientY: 12, pointerId: 1 });
-    fireEvent.pointerMove(verticalThumb, { button: 0, clientY: 62, pointerId: 1 });
+    fireEvent.pointerDown(verticalThumb, {
+      button: 0,
+      buttons: 1,
+      clientY: 12,
+      pointerId: 1,
+      pointerType: 'mouse',
+    });
+    fireEvent.pointerMove(verticalThumb, {
+      buttons: 1,
+      clientY: 62,
+      pointerId: 1,
+      pointerType: 'mouse',
+    });
 
     await waitFor(() => {
       expect(viewport.scrollTop).toBeGreaterThan(0);

@@ -47,7 +47,7 @@ describe('CodeBlock', () => {
     expect(codeBlock.querySelector('code')).toHaveAttribute('data-language', 'typescript');
     expect(importToken?.style.getPropertyValue('--city-docs-code-token-light')).toBe('#CF222E');
     expect(functionNameToken?.style.getPropertyValue('--city-docs-code-token-light')).toBe(
-      '#8250DF',
+      '#6639BA',
     );
     expect(importToken?.style.getPropertyValue('--city-docs-code-token-dark')).toBe('#FF7B72');
     expect(functionNameToken?.style.getPropertyValue('--city-docs-code-token-dark')).toBe(

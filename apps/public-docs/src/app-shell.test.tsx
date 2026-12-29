@@ -1,11 +1,23 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { renderDocs } from './test/render-docs';
 import { COMPONENT_DOCS } from './docs/doc-catalog';
+import { DocsError } from './components/docs-shell';
 
 describe('public docs routes and shell', () => {
+  it('shows a safe error fallback and keeps retry available for unknown router failures', async () => {
+    const reset = vi.fn();
+    const user = userEvent.setup();
+    const view = render(<DocsError error={{ detail: 'invalid value' }} reset={reset} />);
+    expect(screen.getByText('문서를 불러오는 중 오류가 발생했습니다.')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: '다시 시도' }));
+    expect(reset).toHaveBeenCalledOnce();
+    view.rerender(<DocsError error={new Error('Load failed')} reset={reset} />);
+    expect(screen.getByText('Load failed')).toBeVisible();
+  });
+
   it.each([
     ['/getting-started', '시작하기'],
     ['/foundations', '기초'],

@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { createMemoryHistory, RouterProvider, type RouterHistory } from '@tanstack/react-router';
 
 import { createDocsRouter } from '../router';
@@ -9,9 +9,10 @@ export async function renderDocs(initialEntries: string[] = ['/']) {
 
   await router.load();
 
-  return {
-    history,
-    router,
-    ...render(<RouterProvider router={router} />),
-  };
+  let view!: ReturnType<typeof render>;
+  await act(async () => {
+    view = render(<RouterProvider router={router} />);
+  });
+
+  return { history, router, ...view };
 }

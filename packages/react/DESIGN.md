@@ -213,7 +213,7 @@ UI의 동작·상태·탐색·빈 상태 아이콘은 `lucide-react`를 사용�
 </DensityProvider>
 ```
 
-`DensityProvider`는 `FilterBar`, `FilterPanel`, `Menu`, `Pagination`, `Tabs`, `FileUpload`에 적용됩니다. `Table`은 `size`, `EmptyState`는 `default | compact` density로 조절하십시오. 작은 화면이라는 이유만으로 무조건 compact를 사용하지 마십시오. 터치 정확도와 읽기 용이성이 더 중요할 수 있습니다.
+`DensityProvider`는 `FilterBar`, `FilterPanel`, `Menu`, `ContextMenu`, `Pagination`, `Tabs`, `FileUpload`에 적용됩니다. `Table`은 `size`, `EmptyState`는 `default | compact` density로 조절하십시오. 작은 화면이라는 이유만으로 무조건 compact를 사용하지 마십시오. 터치 정확도와 읽기 용이성이 더 중요할 수 있습니다.
 
 ### 간격 계약
 
@@ -284,6 +284,7 @@ UI의 동작·상태·탐색·빈 상태 아이콘은 `lucide-react`를 사용�
 | 현재 페이지의 상위 경로           | `Breadcrumbs` | 방문 기록이나 단계 진행을 표현하지 마십시오.                                            |
 | 같은 맥락의 병렬 콘텐츠 전환      | `Tabs`        | 순서가 있는 절차나 서로 다른 주요 목적을 한 화면에 숨기지 마십시오.                     |
 | 명령, 링크, 체크·라디오 액션 목록 | `Menu`        | 폼 값을 고르는 드롭다운 대신 사용하지 마십시오.                                         |
+| 우클릭·길게 누르기 명령           | `ContextMenu` | 같은 명령을 명시적인 버튼 또는 Menu에서도 실행할 수 있도록 제공하십시오.                |
 | 큰 결과 집합의 명시적 페이지 이동 | `Pagination`  | 데이터가 적거나 연속 탐색이 더 적합하면 표시하지 마십시오.                              |
 | 보조 정보를 펼치고 접기           | `Accordion`   | 주요 정보를 기본적으로 숨기거나 페이지 탐색을 대신하지 마십시오.                        |
 

@@ -29,6 +29,7 @@ import { floatingArrowClasses } from '../../lib/floating-arrow.js';
 import { resolveClassName, type StateClassName } from '../../lib/resolve-class-name.js';
 import type { Density } from '../../types.js';
 import { useDensity } from '../density-provider/index.js';
+import { MenuDensityContext } from './density-context.js';
 
 function classes<State>(className: StateClassName<State> | undefined, defaults: string) {
   return (state: State) => cn(defaults, resolveClassName(className, state));
@@ -50,7 +51,6 @@ const itemVariantStyles = {
     'text-city-destructive hover:text-city-destructive data-[highlighted]:text-city-destructive',
 } as const;
 const MenuScrollContext = React.createContext(false);
-const MenuDensityContext = React.createContext<Density>('comfortable');
 
 export type MenuRootProps<Payload = unknown> = BaseMenuRootProps<Payload> & {
   density?: Density;

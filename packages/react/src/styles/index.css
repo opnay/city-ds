@@ -516,3 +516,49 @@
 .city-graph-resize-line {
   border-color: var(--city-color-ring);
 }
+
+@layer components {
+  .city-resizable {
+    --city-resizable-handle-size: var(--city-space-3);
+  }
+
+  .city-resizable-handle {
+    color: var(--city-color-muted-foreground);
+    display: grid;
+    place-items: center;
+  }
+  .city-resizable-handle::before {
+    content: '';
+    background: var(--city-color-border);
+    inset: 0 auto;
+    width: 1px;
+    position: absolute;
+  }
+  .city-resizable-handle[data-orientation='horizontal'] {
+    cursor: col-resize;
+  }
+  .city-resizable-handle[data-orientation='vertical'] {
+    cursor: row-resize;
+  }
+  .city-resizable-handle[data-orientation='vertical']::before {
+    inset: auto 0;
+    width: auto;
+    height: 1px;
+  }
+  .city-resizable-handle:not([data-disabled]):is(:hover, :focus-visible, [data-dragging])::before {
+    background: var(--city-color-ring);
+  }
+  .city-resizable-handle:focus-visible {
+    outline: 2px solid var(--city-color-ring);
+    outline-offset: -2px;
+  }
+  .city-resizable-handle[data-disabled] {
+    cursor: default;
+  }
+
+  @media (pointer: coarse) {
+    .city-resizable {
+      --city-resizable-handle-size: var(--city-space-6);
+    }
+  }
+}

@@ -683,6 +683,18 @@ export const COMPONENT_DOCS = [
   },
   {
     category: 'Layout',
+    description: '구분선을 드래그하거나 방향키로 두 패널의 공간을 조절합니다.',
+    importPath: '@opnay/city-ds-react/resizable',
+    keywords: ['분할', '사이드바', '크기 조절', 'splitter', 'resizable', '패널'],
+    load: () => import('./components/resizable/index.mdx'),
+    related: ['divider', 'panel', 'scroll-area'],
+    selectionGuidance:
+      '두 개의 고정 영역에 조절 가능한 경계가 필요할 때 사용하십시오. 단순 구분은 Divider를 사용하십시오.',
+    slug: 'resizable',
+    title: 'Resizable',
+  },
+  {
+    category: 'Layout',
     description: '넘치는 콘텐츠를 키보드 접근 가능한 세로·가로 스크롤 영역으로 구성합니다.',
     importPath: '@opnay/city-ds-react/scroll-area',
     keywords: ['스크롤', '스크롤바', '세로', '가로', 'overflow', 'scroll area', 'thumb'],

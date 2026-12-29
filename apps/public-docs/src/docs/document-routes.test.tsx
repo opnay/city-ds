@@ -17,6 +17,7 @@ const WIDE_PREVIEW_COUNTS: Readonly<Record<string, number>> = {
   'data-list': 2,
   'data-table-region': 2,
   divider: 3,
+  resizable: 2,
   'empty-state': 1,
   fieldset: 5,
   'filter-bar': 2,

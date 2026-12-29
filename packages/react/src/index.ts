@@ -49,6 +49,7 @@ export * from './components/tabs/index.js';
 export * from './components/toggle-group/index.js';
 export * from './components/toast/index.js';
 export * from './components/toolbar/index.js';
+export * from './components/tree-view/index.js';
 export * from './components/tooltip/index.js';
 export { cn } from './lib/cn.js';
 export { CITY_THEMES, type CityTheme } from './theme.js';

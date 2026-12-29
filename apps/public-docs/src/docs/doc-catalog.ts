@@ -155,6 +155,18 @@ export const COMPONENT_DOCS = [
     title: 'Graph',
   },
   {
+    category: 'Navigation',
+    description: '파일, 레이어, 조직처럼 계층 관계가 있는 항목을 탐색하고 선택합니다.',
+    importPath: '@opnay/city-ds-react/tree-view',
+    keywords: ['트리', '계층', '파일', '폴더', '레이어', '조직도', 'tree view'],
+    load: () => import('./components/tree-view/index.mdx'),
+    related: ['context-menu', 'item', 'accordion'],
+    selectionGuidance:
+      '계층형 탐색과 항목 선택에는 TreeView를 사용하고, 독립적인 콘텐츠의 펼침에는 Accordion을 사용하십시오.',
+    slug: 'tree-view',
+    title: 'TreeView',
+  },
+  {
     category: 'Data display',
     description:
       '프로필 이미지와 로딩 실패 시 이니셜 등 대체 콘텐츠를 원형 또는 사각형으로 표시합니다.',

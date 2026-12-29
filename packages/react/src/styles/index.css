@@ -401,7 +401,13 @@
     overflow-wrap: anywhere;
   }
 
-  [data-city-agent-activity-trigger] {
+  [data-city-agent-activity-trigger],
+  [data-city-tree-view-row] {
+    min-height: var(--city-hit-target-min);
+  }
+
+  [data-city-tree-view-disclosure-slot] {
+    min-width: var(--city-hit-target-min);
     min-height: var(--city-hit-target-min);
   }
 
